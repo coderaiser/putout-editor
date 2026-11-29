@@ -278,12 +278,29 @@ test('controlledEditor: setValue puts the DOM caret at the end in the next frame
     t.end();
 });
 
+test('controlledEditor: setValue puts the DOM caret at the end before the next frame', (t) => {
+    const mounted = mount();
+    
+    document.getSelection()!.removeAllRanges();
+    
+    withAsyncSelectionChange(() => mounted.editor.setValue('/help'));
+    
+    const result = document.getSelection()!.rangeCount;
+    const expected = 1;
+    
+    unmount(mounted);
+    
+    t.equal(result, expected);
+    t.end();
+});
+
 test('controlledEditor: a frame after destroy leaves the selection alone', async (t) => {
     const mounted = mount();
     
     document.getSelection()!.removeAllRanges();
     
     withAsyncSelectionChange(() => mounted.editor.setValue('/help'));
+    document.getSelection()!.removeAllRanges();
     unmount(mounted);
     await frame();
     
@@ -300,6 +317,7 @@ test('controlledEditor: a frame after the text changed again leaves the selectio
     document.getSelection()!.removeAllRanges();
     
     withAsyncSelectionChange(() => mounted.editor.setValue('/help'));
+    document.getSelection()!.removeAllRanges();
     setValue(viewOf(mounted), '/help world');
     await frame();
     

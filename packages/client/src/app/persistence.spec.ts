@@ -60,7 +60,6 @@ test('installPersistence: does not write while a revision is open', async (t) =>
         fire,
     } = makeStore({
         ...initialState,
-        
         // getRevision only has to be truthy here; the listener never calls it.
         activeRevision: {} as Revision,
     });

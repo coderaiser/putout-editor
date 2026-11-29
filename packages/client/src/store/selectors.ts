@@ -63,6 +63,6 @@ const isTransformDirty = createSelector([
 export const canFork = createSelector([getRevision], Boolean);
 
 export const canSaveCode = createSelector([getRevision, isCodeDirty], (revision, dirty) => !revision // can always save if there is no revision
- || dirty);
+    || dirty);
 
 export const canSaveTransform = createSelector([showTransformer, isTransformDirty], (showTransformer, dirty) => showTransformer && dirty);

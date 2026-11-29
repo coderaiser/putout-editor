@@ -243,8 +243,7 @@ test('vim paste below preserves pasted block indentation', async ({page}) => {
         // export const replace = () => ({ (pasted)
         lines[5],
         // '__a ? __b : __c':... (pasted)
-        lines[6] // }); (pasted)
-        ,
+        lines[6], // }); (pasted)
     ].join('\n');
     
     expect(result).toBe(expected);

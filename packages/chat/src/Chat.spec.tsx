@@ -311,13 +311,13 @@ test('Chat: transform renders the before and after diff', async (t) => {
     t.end();
     
     /**
- * The user bubble highlights its `/source` body.
- *
- * The plan's problem 3: `SourceBlock` already highlights the *answer*, but
- * the echo — what the user typed — was raw text in the pill. A `/source`
- * echo therefore renders its body through `SourceBlock` while the command
- * line stays plain, so the two halves read as one highlighted block.
- */
+     * The user bubble highlights its `/source` body.
+     *
+     * The plan's problem 3: `SourceBlock` already highlights the *answer*, but
+     * the echo — what the user typed — was raw text in the pill. A `/source`
+     * echo therefore renders its body through `SourceBlock` while the command
+     * line stays plain, so the two halves read as one highlighted block.
+     */
     test('Chat: a /source echo renders its body through SourceBlock', async (t) => {
         mount();
         
@@ -348,11 +348,11 @@ test('Chat: transform renders the before and after diff', async (t) => {
     });
     
     /**
- * …and a bare `/source` — a real way to clear the buffer — renders no body
- * at all, rather than an empty highlighted box beside a lone command line.
- * The `else` arm of the bubble's branch: without it, "shows the body" and
- * "hides the body" would be the same green.
- */
+     * …and a bare `/source` — a real way to clear the buffer — renders no body
+     * at all, rather than an empty highlighted box beside a lone command line.
+     * The `else` arm of the bubble's branch: without it, "shows the body" and
+     * "hides the body" would be the same green.
+     */
     test('Chat: a bare /source echo renders no source block', async (t) => {
         mount();
         

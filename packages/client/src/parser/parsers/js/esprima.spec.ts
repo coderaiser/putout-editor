@@ -39,7 +39,9 @@ test('esprima: forEachProperty yields every non-function property', (t) => {
         name: 'hello',
         loc: {
             start: 0,
-        }, // a function property has to be skipped, or the tree walker would
+        },
+        // a function property has to be skipped, or the tree walker would
+        
         // recurse into it
         walk() {},
     };

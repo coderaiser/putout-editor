@@ -134,13 +134,13 @@ export const createControlledEditor = (container: HTMLElement, options: Controll
             });
             
             /*
-             * With a full-document replace, CodeMirror leaves the DOM caret at 0.
-             * Restore it in `requestAnimationFrame`: a microtask runs before the
-             * selection sync of CodeMirror. Skip a stale frame (the editor is gone,
-             * or the text changed): `domAtPos` throws there. Do not cancel in a
+             * A full-document replace leaves the DOM caret at 0, and typing reads
+             * it: restore it now, so a key before the next frame does not land at
+             * 0, and again in a frame, after the selection sync of CodeMirror.
+             * Skip a stale call: `domAtPos` throws there. Do not cancel in a
              * cleanup: StrictMode would cancel the only frame.
              */
-            requestAnimationFrame(() => {
+            const restoreCaret = () => {
                 const stale = !alive || editor.state.doc.length !== cursor;
                 
                 if (stale)
@@ -153,7 +153,10 @@ export const createControlledEditor = (container: HTMLElement, options: Controll
                     selection.removeAllRanges();
                     selection.collapse(node, offset);
                 }
-            });
+            };
+            
+            restoreCaret();
+            requestAnimationFrame(restoreCaret);
         },
         destroy: () => {
             alive = false;

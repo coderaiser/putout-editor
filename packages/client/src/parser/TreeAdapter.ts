@@ -208,8 +208,7 @@ const TreeAdapterConfigs: Record<string, TreeAdapterConfig> = {
             // array literals
             'declarations',
             // variable declaration
-            'expression' // expression statements
-            ,
+            'expression', // expression statements
         ]),
         openByDefault(this: TreeAdapterConfig, node: unknown, key: string | null) {
             const target = node as {
