@@ -26,13 +26,17 @@ export default {
      * Those properties of an AST node (object) that provide node name
      * so that they can be hidden in the UI if the option is selected.
      */
-    typeProps: new Set(['type']), opensByDefault() {
+    typeProps: new Set(['type']),
+    opensByDefault() {
         return false;
-    }, nodeToRange(node: AstNode) {
+    },
+    nodeToRange(node: AstNode) {
         return node.range;
-    }, getNodeName(node: AstNode) {
+    },
+    getNodeName(node: AstNode) {
         return node.type;
-    }, *forEachProperty(node: AstNode) {
+    },
+    *forEachProperty(node: AstNode) {
         for (const prop in node) {
             if (this._ignoredProperties.has(prop))
                 continue;
@@ -43,7 +47,8 @@ export default {
                 computed: false,
             };
         }
-    }, _getSettingsConfiguration(defaultOptions: Record<string, unknown>): SettingsConfig | null {
+    },
+    _getSettingsConfiguration(defaultOptions: Record<string, unknown>): SettingsConfig | null {
         const keys = Object.keys(defaultOptions);
         
         return keys.length > 0 ? {
@@ -53,14 +58,17 @@ export default {
     
     hasSettings() {
         return this._getSettingsConfiguration(this.getDefaultOptions()) != null;
-    }, getDefaultOptions() {
+    },
+    getDefaultOptions() {
         return {};
-    }, _mergeDefaultOptions(currentOptions: Settings, defaultOptions: Record<string, unknown>) {
+    },
+    _mergeDefaultOptions(currentOptions: Settings, defaultOptions: Record<string, unknown>) {
         return {
             ...defaultOptions,
             ...currentOptions,
         };
-    }, renderSettings(settings: Settings | null, onChange: (settings: Settings) => void) {
+    },
+    renderSettings(settings: Settings | null, onChange: (settings: Settings) => void) {
         const defaultOptions = this.getDefaultOptions();
         const settingsConfiguration = this._getSettingsConfiguration(defaultOptions);
         
