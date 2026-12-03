@@ -5,7 +5,7 @@ export default `/**
  * You can use all the cool new features from ES2026
  * and even more. Enjoy 🎈!
  */
-'Transform your code with 🐊Putout' ?
-    console.log('Codemods never been as simple 🎈') :
-    console.log('🥵');
+'Transform your code with 🐊Putout'
+    ? console.log('Codemods never been as simple 🎈')
+    : console.log('🥵');
 `;
