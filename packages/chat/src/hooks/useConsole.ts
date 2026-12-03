@@ -41,7 +41,7 @@ export const useConsole = (): ConsoleAst | null => {
  * for every thread with more than one.
  */
 export const latestAst = (messages: Message[]): Message | null => {
-    for (const message of [...messages].reverse())
+    for (const message of messages.toReversed())
         if (isAst(message))
             return message;
     

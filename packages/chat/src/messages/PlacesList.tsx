@@ -41,6 +41,14 @@ export default function PlacesList({data}: PlacesListProps) {
                     // report of positions: the index is the identity here.
                     // The place carries no id of its own, and the list is a
                     // report of positions: the index is the identity here.
+                    // The place carries no id of its own, and the list is a
+                    // report of positions: the index is the identity here.
+                    // The place carries no id of its own, and the list is a
+                    // report of positions: the index is the identity here.
+                    // The place carries no id of its own, and the list is a
+                    // report of positions: the index is the identity here.
+                    // The place carries no id of its own, and the list is a
+                    // report of positions: the index is the identity here.
                     
                     key={`${positionOf(place)}-${index}`}
                 >
