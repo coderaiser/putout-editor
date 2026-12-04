@@ -25,7 +25,7 @@ test('client: the React Compiler accepts every source file except the known ones
         .sort();
     
     const expected = [
-        'editor-ast-tree/Tree.tsx: (BuildHIR::lowerExpression) Handle YieldExpression expressions (line 81)',
+        'editor-ast-tree/Tree.tsx: (BuildHIR::lowerExpression) Handle YieldExpression expressions (line 91)',
         'editor-ast-tree/tree/Element.tsx: Cannot access refs during render: Cannot access ref value during render (line 150)',
         'parser/dialogs/SettingsDialog.tsx: [PruneHoistedContexts] Rewrite hoisted function references (line 33)',
     ];

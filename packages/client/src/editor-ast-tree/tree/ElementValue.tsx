@@ -68,7 +68,7 @@ export default function ElementValue({value, open, error, nodeName, showAsSelect
                 suffix = ']';
                 const elements = children
                     .filter(isKeyNotLength)
-                    .map(createSubElement(createSubElement));
+                    .map(({key, value: childValue, computed}) => createSubElement(key, childValue, key, computed));
                 
                 content = <ul className="value-body">{elements}</ul>;
             } else {
