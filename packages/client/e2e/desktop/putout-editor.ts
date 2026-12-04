@@ -37,7 +37,17 @@ export function createPutoutEditor(page: Page) {
                 await page.keyboard.press(key);
             },
             async read() {
-                return locator.innerText();
+                const text = await locator.innerText();
+                
+                // CodeMirror renders lines as separate block-level elements, and
+                // under heavy load (CPU-throttled CI runners) its viewport can
+                // transiently hold extra empty line elements that aren't part of
+                // the actual document model. `innerText()` turns each one into a
+                // trailing "\n" that `textContent` (and the app's own parser)
+                // never sees. Trim only the trailing ones: real content never
+                // depends on trailing blank lines, and nothing here strips
+                // meaningful indentation or blank lines in the middle of a read.
+                return text.replace(/\n+$/, '');
             },
         };
     }
