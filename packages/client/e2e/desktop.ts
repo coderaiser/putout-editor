@@ -119,6 +119,11 @@ test('vim mode works after switching keymap away and back', async ({page}) => {
     await write('hello');
     await press('Escape');
     
+    // let the 200ms `onContentChange` debounce (see Editor.tsx) settle before
+    // issuing more edits, otherwise the delayed sync of `value` back into the
+    // editor can race with the 'x' below and leave stray blank lines.
+    await page.waitForTimeout(200);
+    
     // vim-only check: 'x' deletes the char under the cursor in
     
     // normal mode ('o'), while a non-vim keymap would insert 'x'

@@ -11,8 +11,11 @@ test('parse error state renders pre element', async ({page}) => {
     await cmContent.pressSequentially('function() {}');
     await page.waitForTimeout(600);
     
+    // The exact wording comes from `@babel/parser` and has changed between
+    // versions (e.g. "Unexpected token" vs "Missing semicolon"), so match the
+    // codeframe's `(line:column)` location marker instead of pinning one message.
     const astOutput = page.getByTestId('ast-output');
-    await expect(astOutput).toContainText('Unexpected token');
+    await expect(astOutput).toContainText(/\(\d+:\d+\)/);
 });
 
 test('dark mode sets data-theme attribute', async ({page}) => {
@@ -63,5 +66,5 @@ test('parse error visible in dark mode', async ({page}) => {
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
     
     const astOutput = page.getByTestId('ast-output');
-    await expect(astOutput).toContainText('Unexpected token');
+    await expect(astOutput).toContainText(/\(\d+:\d+\)/);
 });
