@@ -13,6 +13,7 @@ import {makeStore} from '#test/store';
 import type {RootState} from '#store/types';
 import TryItBlock from './TryItBlock.tsx';
 
+const checkResultType = ({result}) => result && result.type || null;
 const EXAMPLE = 'const a = 1;';
 
 const setup = () => {
@@ -35,7 +36,7 @@ const results = (store: Store<RootState>): (string | null)[] => store
     .getState()
     .chat
     .messages
-    .map(({result}) => result && result.type || null);
+    .map(checkResultType);
 
 /**
  * A real store and a real `send`: check that the source becomes the

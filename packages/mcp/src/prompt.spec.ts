@@ -1,6 +1,8 @@
 import {test} from 'supertape';
 import * as prompt from './prompt.ts';
 
+const isValidAtIndex = (order) => (at, index) => at > -1 && (!index || at > order[index - 1]);
+
 const textOf = (goal: string) => prompt.handler({
     goal,
 }).messages[0].content.text;
@@ -54,7 +56,7 @@ test('prompt: the message names the tools in order', (t) => {
         order.push(text.indexOf(tool));
     }
     
-    const result = order.every((at, index) => at > -1 && (!index || at > order[index - 1]));
+    const result = order.every(isValidAtIndex(order));
     
     t.ok(result);
     t.end();

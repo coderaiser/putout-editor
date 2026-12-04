@@ -6,6 +6,8 @@ import {
     type TreeState,
 } from './treeModel.ts';
 
+const isIdEqualToSelected = (state) => ({id}) => id === state.selected;
+
 interface MoveAction<T extends TreeNode> {
     kind: 'move';
     step: number;
@@ -70,7 +72,7 @@ const moved = <T extends TreeNode>(state: TreeState, {step, nodes, textOf}: Move
     if (!shown.length)
         return state;
     
-    const at = shown.findIndex(({id}) => id === state.selected);
+    const at = shown.findIndex(isIdEqualToSelected(state));
     const next = at === -1 ? 0 : Math.min(Math.max(at + step, 0), shown.length - 1);
     
     return {

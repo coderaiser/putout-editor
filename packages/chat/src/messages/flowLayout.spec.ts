@@ -11,6 +11,8 @@ import {
     layoutOf,
 } from './flowLayout.ts';
 
+const extractId = ({x}) => x;
+
 const ifElse: Block[] = [{
     id: 0,
     stmts: ['x ?'],
@@ -58,7 +60,7 @@ test('flowLayout: blocks go down one row each, exit last', (t) => {
 });
 
 test('flowLayout: every node is in the left column', (t) => {
-    const xs = new Set(layoutOf(ifElse).nodes.map(({x}) => x));
+    const xs = new Set(layoutOf(ifElse).nodes.map(extractId));
     const result = [...xs];
     const expected = [PAD];
     

@@ -12,6 +12,7 @@ import {
 } from '@putout/editor-commands';
 import AstBlock from './AstBlock.tsx';
 
+const isArrowFunctionExpression = ({type}) => type === 'ArrowFunctionExpression';
 const SOURCE = 'const add = (a, b) => a + b;';
 
 interface Pointer {
@@ -136,7 +137,7 @@ test('AstBlock: shows the Program node the source parsed to', (t) => {
 
 test('AstBlock: the tree folds below depth 2, so a deep node is there but not drawn', (t) => {
     const nodes = rows();
-    const hasArrow = nodes.some(({type}) => type === 'ArrowFunctionExpression');
+    const hasArrow = nodes.some(isArrowFunctionExpression);
     
     block(nodes);
     

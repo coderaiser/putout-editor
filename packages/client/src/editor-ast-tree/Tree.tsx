@@ -10,6 +10,16 @@ import type {
     TreeAdapter,
 } from './tree/types.ts';
 
+const filterToSpan = (settings, updateSettings) => (filter) => (
+    <span key={filter.key}>
+        <label>
+            {makeCheckbox(filter.key || '', settings, updateSettings)}
+            {filter.label}
+        </label>
+        ​
+    </span>
+);
+
 const {useReducer, useMemo} = React;
 
 const STORAGE_KEY = 'tree_settings';
@@ -99,14 +109,9 @@ export default function Tree({focusPath, parseResult}: TreeProps) {
                 ​
                 {treeAdapter
                     .getConfigurableFilters()
-                    .map((filter) => (
-                        <span key={filter.key}>
-                            <label>
-                                {makeCheckbox(filter.key || '', settings, updateSettings)}
-                                {filter.label}
-                            </label>
-                            ​
-                        </span>
+                    .map(filterToSpan(
+                        settings,
+                        updateSettings,
                     ))}
             </div>
             <ul

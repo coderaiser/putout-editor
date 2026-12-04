@@ -9,6 +9,8 @@ import {
     type TreeNode,
 } from './treeModel.ts';
 
+const isIdEqualSelected = (selected) => ({id}) => id === selected;
+
 /** What a key needs to know. `canOpen` is whether the caller gave `onOpen`. */
 export interface KeyContext<T extends TreeNode> {
     nodes: T[];
@@ -98,7 +100,7 @@ const onEnter = <T extends TreeNode>({nodes, selected, canOpen}: KeyContext<T>):
     if (!selected)
         return none<T>();
     
-    const row = nodes.find(({id}) => id === selected);
+    const row = nodes.find(isIdEqualSelected(selected));
     
     if (canOpen && row && !hasChildren(nodes, selected))
         return {

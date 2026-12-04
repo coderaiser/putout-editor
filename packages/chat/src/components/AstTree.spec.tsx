@@ -7,6 +7,8 @@ import {
 import type {FlatNode} from '@putout/editor-commands';
 import AstTree from './AstTree.tsx';
 
+const getDataType = (row) => row.getAttribute('data-type');
+
 const read = (selector: string) => {
     const element = document.querySelector(selector);
     
@@ -102,7 +104,7 @@ test('AstTree: shows the Program node in a row', (t) => {
 test('AstTree: the default collapse hides rows below depth 2', (t) => {
     tree();
     
-    const result = rows().map((row) => row.getAttribute('data-type'));
+    const result = rows().map(getDataType);
     const expected = [
         'Program',
         'VariableDeclaration',
@@ -121,7 +123,7 @@ test('AstTree: a collapsed parent hides its children', (t) => {
     
     fireEvent.click(rows()[1]);
     
-    const result = rows().map((row) => row.getAttribute('data-type'));
+    const result = rows().map(getDataType);
     const expected = [
         'Program',
         'VariableDeclaration',
@@ -144,7 +146,7 @@ test('AstTree: a query filters the rows', (t) => {
         },
     });
     
-    const result = rows().map((row) => row.getAttribute('data-type'));
+    const result = rows().map(getDataType);
     
     const expected = [
         'Program',

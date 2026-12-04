@@ -5,6 +5,9 @@ import {
     templates,
 } from './index.ts';
 
+const isNotInTemplates = (category) => !templates[category];
+const isNotInFixtures = (category) => !fixtures[category];
+
 test('templates: categories has 13 entries', (t) => {
     t.equal(categories.length, 13);
     t.end();
@@ -21,7 +24,7 @@ test('templates: templates map has 13 entries', (t) => {
 });
 
 test('templates: every category has a fixture', (t) => {
-    const result = categories.filter((category) => !fixtures[category]);
+    const result = categories.filter(isNotInFixtures);
     const expected: string[] = [];
     
     t.deepEqual(result, expected);
@@ -29,7 +32,7 @@ test('templates: every category has a fixture', (t) => {
 });
 
 test('templates: every category has a template', (t) => {
-    const result = categories.filter((category) => !templates[category]);
+    const result = categories.filter(isNotInTemplates);
     const expected: string[] = [];
     
     t.deepEqual(result, expected);

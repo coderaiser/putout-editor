@@ -3,6 +3,7 @@ import {join} from 'node:path';
 import {test} from 'supertape';
 import {diagnose} from '@putout/editor-builder/diagnose';
 
+const formatToDiagnosis = (name) => (text) => `${name}: ${text}`;
 const src = new URL('../src', import.meta.url).pathname;
 
 const isSource = (name: string) => /\.tsx?$/.test(name) && !name.includes('.spec.');
@@ -10,7 +11,7 @@ const isSource = (name: string) => /\.tsx?$/.test(name) && !name.includes('.spec
 const findingsOf = (name: string) => {
     const path = join(src, name);
     
-    return diagnose(path, readFileSync(path, 'utf8')).map((text) => `${name}: ${text}`);
+    return diagnose(path, readFileSync(path, 'utf8')).map(formatToDiagnosis(name));
 };
 
 // The compiler skips these components and the page works. Fix one, then remove its line.

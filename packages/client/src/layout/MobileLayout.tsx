@@ -1,6 +1,12 @@
 import './MobileLayout.css';
 import {useState, type ReactNode} from 'react';
 
+const transformButton = (activeKey, setActiveKey) => ({label, key}) => (
+    <button key={key} type="button" role="tab" aria-selected={activeKey === key} className={activeKey === key ? 'active' : ''} onClick={() => setActiveKey(key)}>
+        {label}
+    </button>
+);
+
 const TABS = [{
     label: 'Transform',
     key: 'transform',
@@ -38,17 +44,9 @@ export default function MobileLayout({topLeft, topRight, bottomLeft, bottomRight
                 {panels[activeKey]}
             </div>
             <nav className="mobile-tabs" role="tablist">
-                {TABS.map(({label, key}) => (
-                    <button
-                        key={key}
-                        type="button"
-                        role="tab"
-                        aria-selected={activeKey === key}
-                        className={activeKey === key ? 'active' : ''}
-                        onClick={() => setActiveKey(key)}
-                    >
-                        {label}
-                    </button>
+                {TABS.map(transformButton(
+                    activeKey,
+                    setActiveKey,
                 ))}
             </nav>
         </div>

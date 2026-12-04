@@ -9,6 +9,7 @@ import * as babylon from '@babel/parser';
 import babelParser from './babel.ts';
 import {type AstNode} from '../../../types.ts';
 
+const isObjectKeyPlugins = (f) => typeof f === 'object' && 'key' in f && f.key === 'plugins';
 const isNumber = (a: unknown): a is number => !Number.isNaN(a) && typeof a === 'number';
 
 const code = 'const hello = world(1);';
@@ -209,7 +210,7 @@ test('babel: drops recordAndTuple when it is the only plugin', (t) => {
 
 const pluginsField = () => {
     const config = babelParser._getSettingsConfiguration();
-    const [field] = config.fields.filter((f) => typeof f === 'object' && 'key' in f && f.key === 'plugins');
+    const [field] = config.fields.filter(isObjectKeyPlugins);
     
     return field as unknown as {
         settings: (settings: Record<string, unknown>) => unknown;

@@ -12,6 +12,27 @@ import {prefixOf, SIGIL} from './sigil.ts';
 import {useIsMobile} from './hooks/useIsMobile.ts';
 import {composerKey, type ComposerAction} from './composerKeys.ts';
 
+const transformOption = (picked, complete) => (option, index) => (
+    <div
+        className={[
+            'autocomplete__row',
+            index === picked && 'autocomplete__row--picked',
+        ]
+            .filter(Boolean)
+            .join(' ')}
+        key={option}
+        onMouseDown={(event) => {
+            event.preventDefault();
+            complete(option);
+        }}
+    >
+        {option}
+        <span className="autocomplete__description">
+            {describeOf(prefixOf(option))}
+        </span>
+    </div>
+);
+
 /**
  * CodeMirror is ~3.4 MiB and the composer is the only thing that needs it,
  * so it is a separate async chunk rather than part of the initial payload.
@@ -179,26 +200,7 @@ export default function Input({history, onSend}: InputProps) {
                     className="autocomplete"
                     data-testid="autocomplete"
                 >
-                    {options.map((option, index) => (
-                        <div
-                            className={[
-                                'autocomplete__row',
-                                index === picked && 'autocomplete__row--picked',
-                            ]
-                                .filter(Boolean)
-                                .join(' ')}
-                            key={option}
-                            onMouseDown={(event) => {
-                                event.preventDefault();
-                                complete(option);
-                            }}
-                        >
-                            {option}
-                            <span className="autocomplete__description">
-                                {describeOf(prefixOf(option))}
-                            </span>
-                        </div>
-                    ))}
+                    {options.map(transformOption(picked, complete))}
                 </div>
             )}
             <Suspense

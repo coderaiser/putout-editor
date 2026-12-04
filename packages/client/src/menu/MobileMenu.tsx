@@ -32,6 +32,22 @@ import {getParserByID, type ParserInfo} from '../parser/parsers/index.ts';
 import * as selectors from '../store/selectors.ts';
 import {logEvent} from '../snippet/logger.ts';
 
+const parseItem = (onParserChange) => (p) => (
+    <li key={p.id} role="menuitem">
+        <button type="button" onClick={() => onParserChange(p.id)}>
+            {p.displayName}
+        </button>
+    </li>
+);
+
+const writeCheckPath = (onNew) => (label) => (
+    <li key={label} role="menuitem">
+        <button type="button" onClick={() => onNew(templates[label], fixtures[label])}>
+            {label}
+        </button>
+    </li>
+);
+
 const THEME_KEY = 'theme';
 
 const isShownInMenu = (p: ParserInfo) => p.showInMenu;
@@ -147,16 +163,7 @@ export default function MobileMenu() {
                                 setOpenMenu(null);
                             }}
                         >
-                            {categories.map((label) => (
-                                <li key={label} role="menuitem">
-                                    <button
-                                        type="button"
-                                        onClick={() => onNew(templates[label], fixtures[label])}
-                                    >
-                                        {label}
-                                    </button>
-                                </li>
-                            ))}
+                            {categories.map(writeCheckPath(onNew))}
                         </ul>
                     )}
                 </li>
@@ -187,16 +194,7 @@ export default function MobileMenu() {
                 open={openMenu === 'parser'}
                 onToggle={() => toggleMenu('parser')}
             >
-                {parsers.map((p) => (
-                    <li key={p.id} role="menuitem">
-                        <button
-                            type="button"
-                            onClick={() => onParserChange(p.id)}
-                        >
-                            {p.displayName}
-                        </button>
-                    </li>
-                ))}
+                {parsers.map(parseItem(onParserChange))}
                 <li role="menuitem">
                     <button
                         type="button"

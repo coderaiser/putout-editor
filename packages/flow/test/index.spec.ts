@@ -5,6 +5,8 @@ import {
 } from '../lib/index.ts';
 import type {Block} from '../lib/parser.ts';
 
+const extractId = ({id}) => id;
+
 const block = (over: Partial<Block> = {}): Block => ({
     id: 0,
     stmts: [],
@@ -115,7 +117,7 @@ test('buildCFG: a braced then arm walks its block', (t) => {
 
 test('buildCFG: both arms returning leaves the join unreachable', (t) => {
     const blocks = buildCFG('function f(x) { if (x) return 1; else return 2; }');
-    const result = findUnreachable(blocks).map(({id}) => id);
+    const result = findUnreachable(blocks).map(extractId);
     const expected = [3];
     
     t.deepEqual(result, expected);

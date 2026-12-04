@@ -1,5 +1,7 @@
 import type {LearnNode} from '../state.types.ts';
 
+const isIdMatch = (id) => ({id: nodeId}) => nodeId === id;
+
 /**
  * The `/learn` curriculum: putout concepts as a tree. Pure data: no import,
  * because the chat bundles it for the browser. `curriculum.spec.ts` checks
@@ -218,5 +220,5 @@ export function learnNodes(nodes: LearnNode[] = curriculum): LearnNode[] {
  * `null` is the answer an agent gets for a typo either way.
  */
 export function findLearnNode(id: string, nodes: LearnNode[] = curriculum): LearnNode | null {
-    return learnNodes(nodes).find(({id: nodeId}) => nodeId === id) || null;
+    return learnNodes(nodes).find(isIdMatch(id)) || null;
 }

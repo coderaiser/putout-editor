@@ -1,5 +1,7 @@
 import type {CommandResult} from '../state.types.ts';
 
+const formatToHelpRow = (list) => ({name, usage, description}) => `${`/${name} ${usage}`.padEnd(widthOf(list))}${description}`;
+
 /** The column the description starts in, so the list reads as two columns. */
 const GAP = 2;
 
@@ -20,7 +22,7 @@ export interface HelpRow {
 export const runHelp = (list: HelpRow[]): CommandResult => ({
     type: 'text',
     data: list
-        .map(({name, usage, description}) => `${`/${name} ${usage}`.padEnd(widthOf(list))}${description}`)
+        .map(formatToHelpRow(list))
         .join('\n'),
 });
 

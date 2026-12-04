@@ -1,6 +1,20 @@
 import '../css/highlight.css';
 import {highlight} from '../highlight.ts';
 
+const transformLine = (html, index) => (
+    <div className="source-block__line" key={index}>
+        <span className="source-block__gutter">
+            {index + 1}
+        </span>
+        <code
+            className="source-block__text"
+            dangerouslySetInnerHTML={{
+                __html: html,
+            }}
+        />
+    </div>
+);
+
 export interface SourceBlockProps {
     data: string;
 }
@@ -31,19 +45,7 @@ export default function SourceBlock({data}: SourceBlockProps) {
             className="source-block tok-scope"
             data-testid="source-block"
         >
-            {lines.map((html, index) => (
-                <div className="source-block__line" key={index}>
-                    <span className="source-block__gutter">
-                        {index + 1}
-                    </span>
-                    <code
-                        className="source-block__text"
-                        dangerouslySetInnerHTML={{
-                            __html: html,
-                        }}
-                    />
-                </div>
-            ))}
+            {lines.map(transformLine)}
         </div>
     );
 }

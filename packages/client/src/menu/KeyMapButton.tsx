@@ -4,6 +4,20 @@ import {TbKeyboard} from 'react-icons/tb';
 import type {KeyMap} from '../types.ts';
 import {useToolbarMenu} from '../store/ToolbarMenuContext.tsx';
 
+const mapKeyItemToListItem = (keyMap, onItemClick) => (keyMapItem) => (
+    <li
+        key={keyMapItem}
+        className={cx({
+            disabled: keyMap === keyMapItem,
+        })}
+        onClick={() => onItemClick(keyMapItem)}
+    >
+        <button type="button" data-testid={keyMapItem}>
+            {keyMapItem}
+        </button>
+    </li>
+);
+
 const MENU_ID = 'keymap';
 
 const keyMappings: KeyMap[] = [
@@ -69,18 +83,9 @@ export default function KeyMapButton({id, keyMap, onKeyMapChange}: KeyMapButtonP
             </button>
             {open && (
                 <ul>
-                    {keyMappings.map((keyMapItem) => (
-                        <li
-                            key={keyMapItem}
-                            className={cx({
-                                disabled: keyMap === keyMapItem,
-                            })}
-                            onClick={() => onItemClick(keyMapItem)}
-                        >
-                            <button type="button" data-testid={keyMapItem}>
-                                {keyMapItem}
-                            </button>
-                        </li>
+                    {keyMappings.map(mapKeyItemToListItem(
+                        keyMap,
+                        onItemClick,
                     ))}
                 </ul>
             )}

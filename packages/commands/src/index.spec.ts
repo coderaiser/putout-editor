@@ -1,6 +1,7 @@
 import {test} from 'supertape';
 import * as api from './index.ts';
 
+const isAstOrUse = (name) => /^(Ast|use)/.test(name);
 const isString = (a: unknown): a is string => typeof a === 'string';
 
 test('index: exports the commands, the ast tools and the tree components', (t) => {
@@ -58,7 +59,7 @@ test('index: does not re-export compilePlugin, which drags in putout', (t) => {
 test('index: exports no React component', (t) => {
     const components = Object
         .keys(api)
-        .filter((name) => /^(Ast|use)/.test(name));
+        .filter(isAstOrUse);
     
     const expected: string[] = [];
     

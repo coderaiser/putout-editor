@@ -8,6 +8,14 @@ import {
 } from '../parsers/index.ts';
 import {useToolbarMenu} from '../../store/ToolbarMenuContext.tsx';
 
+const renderToItem = (onItemClick) => (parserItem: ParserInfo) => (
+    <li key={parserItem.id} onClick={onItemClick} data-id={parserItem.id}>
+        <button type="button">
+            {parserItem.displayName}
+        </button>
+    </li>
+);
+
 const isShownInMenu = (p: ParserInfo) => p.showInMenu;
 
 interface ParserButtonProps {
@@ -77,13 +85,7 @@ export default function ParserButton({parser, category, onParserChange, onParser
             </span>
             {open && (
                 <ul>
-                    {parsers.map((parserItem: ParserInfo) => (
-                        <li key={parserItem.id} onClick={onItemClick} data-id={parserItem.id}>
-                            <button type="button">
-                                {parserItem.displayName}
-                            </button>
-                        </li>
-                    ))}
+                    {parsers.map(renderToItem(onItemClick))}
                 </ul>
             )}
             <button

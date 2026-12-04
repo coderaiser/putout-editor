@@ -3,6 +3,10 @@ import {learnCommand, runLearn} from './index.ts';
 import {curriculum, learnNodes} from './curriculum.ts';
 import type {CommandResult} from '../state.types.ts';
 
+const isValidChildren = ({children}) => Boolean(children && children.length);
+const isEmptyIdLabel = ({id, label}) => !id || !label;
+const extractId = ({id}) => id;
+
 /**
  * `runLearn` is a constant, so what is worth testing is that the *registry
  * entry* is what the plan says it is: a command named `learn`, taking nothing,
@@ -28,8 +32,8 @@ test('runLearn: the tree is a non-empty array', (t) => {
 
 test('runLearn: each top-level node has an id and a label', (t) => {
     const answer = result.tree
-        .filter(({id, label}) => !id || !label)
-        .map(({id}) => id);
+        .filter(isEmptyIdLabel)
+        .map(extractId);
     
     const expected: string[] = [];
     
@@ -59,7 +63,7 @@ test('runLearn: answers with the curriculum itself', (t) => {
  * render a single unexpandable row and the whole tree would be unreachable.
  */
 test('runLearn: top-level nodes carry their children', (t) => {
-    const answer = result.tree.every(({children}) => Boolean(children && children.length));
+    const answer = result.tree.every(isValidChildren);
     
     t.ok(answer);
     t.end();

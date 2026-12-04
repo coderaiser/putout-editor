@@ -10,6 +10,7 @@ import {makeStore, type TestStore} from '#test/store';
 import {setFormatError} from '../store/reducers.ts';
 import EditorPlugin from './index.tsx';
 
+const isPutoutEditorTransformBlur = ({type}) => type === 'putoutEditor/transformBlur';
 const renderWithStore = (overrides: Parameters<typeof makeStore>[0] = {}) => makeStore(overrides);
 
 function renderTransformer(store: TestStore) {
@@ -76,7 +77,7 @@ test('EditorPlugin: dispatches transformBlur when editor blurs', (t) => {
     
     cleanup();
     
-    const result = actions.some(({type}) => type === 'putoutEditor/transformBlur');
+    const result = actions.some(isPutoutEditorTransformBlur);
     
     t.ok(result);
     t.end();

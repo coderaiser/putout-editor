@@ -3,6 +3,8 @@ import {tryCatch} from 'try-catch';
 import {montag} from 'montag';
 import {parse, type types} from 'putout';
 
+const extractId = ([, name]) => name;
+
 export const name = 'flatlint_rule';
 
 export const description = 'Write or check a flatlint (token-level) rule: report, replace, and an optional match with the same keys. action "contract": the shape and the test harness. pattern (and to): generate the rule, fixture and spec. rule: check it (no report, or a match key that is not a replace key).';
@@ -118,7 +120,7 @@ const kebab = (a: string): string => {
  * is how the tool can say so.
  */
 const placeholdersOf = (pattern: string): string[] => {
-    return [...new Set([...pattern.matchAll(/__(\w)/g)].map(([, name]) => name))];
+    return [...new Set([...pattern.matchAll(/__(\w)/g)].map(extractId))];
 };
 
 const UNBOUND = [

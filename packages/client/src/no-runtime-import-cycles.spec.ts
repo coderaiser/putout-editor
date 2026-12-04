@@ -11,6 +11,8 @@ import {
 } from 'node:path';
 import {test} from 'supertape';
 
+const extractId = (file) => file.slice(ROOT.length + 1);
+
 // Absolute, so it matches what the specifier resolver below returns. Walking with
 // relative paths and resolving to absolute silently produces a graph whose every
 // target is outside it, and the walk then recurses until the stack overflows.
@@ -115,7 +117,7 @@ const cycles = (() => {
                 found.push(
                     group
                         .sort()
-                        .map((file) => file.slice(ROOT.length + 1)),
+                        .map(extractId),
                 );
         }
     };

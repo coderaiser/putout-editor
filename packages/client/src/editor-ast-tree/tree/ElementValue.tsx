@@ -7,6 +7,8 @@ import type {
     ElementClickHandler,
 } from './types.ts';
 
+const isKeyNotLength = ({key}) => key !== 'length';
+
 const isFn = (a: unknown): a is Function => typeof a === 'function';
 
 const isNumber = (value: unknown): value is number => typeof value === 'number';
@@ -65,13 +67,8 @@ export default function ElementValue({value, open, error, nodeName, showAsSelect
                 prefix = '[';
                 suffix = ']';
                 const elements = children
-                    .filter(({key}) => key !== 'length')
-                    .map(({key, value: childValue, computed}) => createSubElement(
-                        key,
-                        childValue,
-                        Number.isInteger(Number(key)) ? undefined : key,
-                        computed,
-                    ));
+                    .filter(isKeyNotLength)
+                    .map(createSubElement(createSubElement));
                 
                 content = <ul className="value-body">{elements}</ul>;
             } else {

@@ -1,6 +1,9 @@
 import {test} from 'supertape';
 import {buildBoundaries} from './boundaries-dsl.ts';
 
+const isLayoutType = (p) => p.from.element.type === 'layout';
+const isStoreType = (p) => p.from.element.type === 'store';
+
 test('buildBoundaries: registers each key as an element with src/ pattern', (t) => {
     const config = buildBoundaries({
         store: [],
@@ -41,7 +44,7 @@ test('buildBoundaries: policy allow list matches declared targets', (t) => {
     });
     
     const [, {policies}] = config['boundaries/dependencies'];
-    const storePolicy = policies.find((p) => p.from.element.type === 'store');
+    const storePolicy = policies.find(isStoreType);
     const result = storePolicy && storePolicy.allow;
     
     const expected = [{
@@ -88,7 +91,7 @@ test('buildBoundaries: glob panel-* expands to all panel- keys', (t) => {
     });
     
     const [, {policies}] = config['boundaries/dependencies'];
-    const layoutPolicy = policies.find((p) => p.from.element.type === 'layout');
+    const layoutPolicy = policies.find(isLayoutType);
     const result = layoutPolicy && layoutPolicy.allow;
     
     const expected = [{

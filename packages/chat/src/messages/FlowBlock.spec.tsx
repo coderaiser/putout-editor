@@ -8,6 +8,8 @@ import {
 import FlowBlock from './FlowBlock.tsx';
 import {layoutOf} from './flowLayout.ts';
 
+const extractLabel = ({label}) => label;
+
 const blocks: Block[] = [{
     id: 0,
     stmts: ['x > 0 ?'],
@@ -283,7 +285,7 @@ test('FlowBlock: an edge label is drawn', (t) => {
     
     const expected = layoutOf(blocks)
         .edges
-        .map(({label}) => label)
+        .map(extractLabel)
         .filter(Boolean);
     
     cleanup();

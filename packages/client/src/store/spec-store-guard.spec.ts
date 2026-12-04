@@ -6,6 +6,7 @@ import {
 import {join} from 'node:path';
 import {test} from 'supertape';
 
+const isValidSpecFile = (file) => /\.spec\.[jt]sx?$/.test(file) && !file.includes(SELF);
 const NAME = 'configure' + 'Store';
 const SELF = 'spec-store-guard';
 
@@ -16,7 +17,7 @@ const walk = (dir: string): string[] => readdirSync(dir).flatMap((entry) => {
 });
 
 const offenders = walk('src')
-    .filter((file) => /\.spec\.[jt]sx?$/.test(file) && !file.includes(SELF))
+    .filter(isValidSpecFile)
     .filter((file) => {
     // Comments are stripped so a prose mention is not a violation.
         const source = readFileSync(file, 'utf8')

@@ -4,6 +4,20 @@ import Input from './Input.tsx';
 import MessageRow from './Message.tsx';
 import SourceBlock from './messages/SourceBlock.tsx';
 
+const transformMessage = (message) => (
+    <div className="chat__message" key={message.id}>
+        <div className="message message--user">
+            {getSourceHeader(message.text) === '/source' && getSourceBody(message.text)
+                ? <>
+                    {getSourceHeader(message.text)}
+                    <SourceBlock data={getSourceBody(message.text)}/>
+                </>
+                : message.text}
+        </div>
+        <MessageRow message={message}/>
+    </div>
+);
+
 /** The /source echo: everything after the first line, rendered through
  * SourceBlock's highlighting instead of plain text. */
 const getSourceBody = (text: string): string => {
@@ -58,22 +72,7 @@ export default function Chat() {
                 className="chat__thread"
                 ref={thread}
             >
-                {messages.map((message) => (
-                    <div
-                        className="chat__message"
-                        key={message.id}
-                    >
-                        <div className="message message--user">
-                            {getSourceHeader(message.text) === '/source' && getSourceBody(message.text)
-                                ? <>
-                                    {getSourceHeader(message.text)}
-                                    <SourceBlock data={getSourceBody(message.text)}/>
-                                </>
-                                : message.text}
-                        </div>
-                        <MessageRow message={message}/>
-                    </div>
-                ))}
+                {messages.map(transformMessage)}
             </div>
             <Input
                 history={history}

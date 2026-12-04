@@ -9,6 +9,8 @@ import type {
     FlatNode,
 } from '../state.types.ts';
 
+const checkPathToLineAndColumn = ({type, loc}) => `${type} at ${loc.start.line}:${loc.start.column}`;
+
 const parseOptions: ParserOptions = {
     sourceType: 'module',
     strictMode: false,
@@ -51,7 +53,7 @@ export const runAst = (flags: Flags, state: ChatState): CommandResult => {
         return {
             type: 'text',
             data: matches
-                .map(({type, loc}) => `${type} at ${loc.start.line}:${loc.start.column}`)
+                .map(checkPathToLineAndColumn)
                 .join('\n'),
         };
     }

@@ -1,3 +1,7 @@
+const extractKeyValue = (options) => (key) => (
+    <option key={key} value={String(options[key])}>{key}</option>
+);
+
 const identity = (value: unknown) => value;
 
 const isString = (a: unknown): a is string => typeof a === 'string';
@@ -129,9 +133,7 @@ export default function SettingsRenderer(props: SettingsRendererProps) {
                                             ))
                                             : Object
                                                 .keys(options)
-                                                .map((key) => (
-                                                    <option key={key} value={String(options[key])}>{key}</option>
-                                                ))}
+                                                .map(extractKeyValue(options))}
                                     </select>
                                 </label>
                             </li>

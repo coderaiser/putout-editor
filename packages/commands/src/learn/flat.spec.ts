@@ -3,6 +3,11 @@ import type {FlatLearnNode, LearnNode} from '../state.types.ts';
 import {flattenLearn} from './flat.ts';
 import {curriculum} from './curriculum.ts';
 
+const isNotDeep = ({depth}) => !depth;
+const isNotNullAndNotInIds = (ids) => ({pid}) => pid !== null && !ids.has(pid);
+const extractId = ({id}) => id;
+const isIdMatch = (id) => (row) => row.id === id;
+
 /**
  *     root              (container)
  *     - branch          (container)
@@ -37,7 +42,7 @@ const fixture: LearnNode[] = [{
 
 const rows = flattenLearn(fixture);
 
-const byId = (id: string): FlatLearnNode => rows.find((row) => row.id === id) as FlatLearnNode;
+const byId = (id: string): FlatLearnNode => rows.find(isIdMatch(id)) as FlatLearnNode;
 
 test('flattenLearn: the root has depth 0 and pid null', (t) => {
     const root = byId('root');
@@ -235,10 +240,10 @@ test('flattenLearn: an empty tree yields no rows', (t) => {
  */
 test('flattenLearn: every row of the curriculum resolves its pid', (t) => {
     const flat = flattenLearn(curriculum);
-    const ids = new Set(flat.map(({id}) => id));
+    const ids = new Set(flat.map(extractId));
     
     const result = flat
-        .filter(({pid}) => pid !== null && !ids.has(pid))
+        .filter(isNotNullAndNotInIds(ids))
         .map(({id}) => id);
     
     const expected: string[] = [];
@@ -248,7 +253,7 @@ test('flattenLearn: every row of the curriculum resolves its pid', (t) => {
 });
 
 test('flattenLearn: the curriculum has one root at depth 0', (t) => {
-    const roots = flattenLearn(curriculum).filter(({depth}) => !depth);
+    const roots = flattenLearn(curriculum).filter(isNotDeep);
     const result = [];
     
     for (const {id} of roots) {

@@ -12,7 +12,9 @@ test('parse error state renders pre element', async ({page}) => {
     await page.waitForTimeout(600);
     
     // The exact wording comes from `@babel/parser` and has changed between
+    
     // versions (e.g. "Unexpected token" vs "Missing semicolon"), so match the
+    
     // codeframe's `(line:column)` location marker instead of pinning one message.
     const astOutput = page.getByTestId('ast-output');
     await expect(astOutput).toContainText(/\(\d+:\d+\)/);

@@ -1,3 +1,12 @@
+const isIdEqualToSelected = (selected) => ({id}) => id === selected;
+const isPidEqualId = (id) => ({pid}) => pid === id;
+
+const isIdEqualSelected = (selected) => ({id: nodeId}) => nodeId === selected;
+const isGreaterThanBelowDepth = (belowDepth) => ({depth}) => depth > belowDepth;
+const extractId = ({id}) => id;
+const isReachable = (reachable) => ({id}) => reachable.has(id);
+const createIdPidTuple = ({id, pid}) => [id, pid];
+
 /**
  * The fields of each tree row. `FlatNode` and `FlatLearnNode` have them, so
  * one widget serves both trees. The row text and the query target are
@@ -31,7 +40,7 @@ export interface Visible<T> {
 
 /** Ids a query touches, plus every ancestor of each, so a match is reachable. */
 export function withAncestors<T extends TreeNode>(matched: Set<string>, nodes: T[]): Set<string> {
-    const parents = new Map(nodes.map(({id, pid}) => [id, pid]));
+    const parents = new Map(nodes.map(createIdPidTuple));
     
     const result = new Set(matched);
     
@@ -77,7 +86,7 @@ export const filterNodes = <T extends TreeNode>(nodes: T[], query: string, textO
             dimmed.add(id);
     
     return {
-        rows: nodes.filter(({id}) => reachable.has(id)),
+        rows: nodes.filter(isReachable(reachable)),
         matched,
         dimmed,
     };
@@ -91,13 +100,13 @@ export const filterNodes = <T extends TreeNode>(nodes: T[], query: string, textO
  */
 export function defaultCollapsed<T extends TreeNode>(nodes: T[], belowDepth = 1): Set<string> {
     return new Set(nodes
-        .filter(({depth}) => depth > belowDepth)
-        .map(({id}) => id));
+        .filter(isGreaterThanBelowDepth(belowDepth))
+        .map(extractId));
 }
 
 /** The rows a collapsed set leaves visible, keeping a collapsed node's children hidden. */
 export const visibleRows = <T extends TreeNode>(nodes: T[], collapsed: Set<string>): T[] => {
-    const parents = new Map(nodes.map(({id, pid}) => [id, pid]));
+    const parents = new Map(nodes.map(createIdPidTuple));
     
     return nodes.filter(({pid}) => {
         if (pid === null)
@@ -169,8 +178,8 @@ export const expandMove = <T extends TreeNode>(nodes: T[], collapsed: Set<string
             id: selected,
         };
     
-    const {id} = nodes.find(({id: nodeId}) => nodeId === selected) as T;
-    const child = nodes.find(({pid}) => pid === id);
+    const {id} = nodes.find(isIdEqualSelected(selected)) as T;
+    const child = nodes.find(isPidEqualId(id));
     
     if (!child)
         return {
@@ -191,7 +200,7 @@ export const expandMove = <T extends TreeNode>(nodes: T[], collapsed: Set<string
  * Top level rather than an arrow inside `foldMove` — the rule is a fixed point
  * here, and a named helper is what makes it one.
  */
-export const hasChildren = <T extends TreeNode>(nodes: T[], id: string): boolean => nodes.some(({pid}) => pid === id);
+export const hasChildren = <T extends TreeNode>(nodes: T[], id: string): boolean => nodes.some(isPidEqualId(id));
 
 /**
  * `ArrowLeft`: collapse, or walk out.
@@ -206,7 +215,7 @@ export const foldMove = <T extends TreeNode>(nodes: T[], collapsed: Set<string>,
             kind: 'noop',
         };
     
-    const node = nodes.find(({id}) => id === selected);
+    const node = nodes.find(isIdEqualToSelected(selected));
     
     if (!node)
         return {

@@ -20,6 +20,8 @@ import {
     withAncestors,
 } from './treeModel.ts';
 
+const extractId = ({id}) => id;
+
 /**
  * `ArrowRight` / `ArrowLeft` return a `TreeMove`, not an id: on the selected
  * node, one expands and the other collapses.
@@ -169,7 +171,7 @@ test('treeModel: a query finds a row the default fold hides', (t) => {
         '3',
     ];
     
-    t.deepEqual(result.map(({id}) => id), expected);
+    t.deepEqual(result.map(extractId), expected);
     t.end();
 });
 

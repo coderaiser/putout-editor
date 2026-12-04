@@ -5,6 +5,8 @@ import {
     learnTree,
 } from './learn.ts';
 
+const isStringAndLongDescription = (description) => isString(description) && description.length > 40;
+
 /**
  * Three tools over the same tree, so the specs overlap where the contract does:
  * every one of them takes or returns an `id`, and a mismatch between the three
@@ -39,7 +41,7 @@ test('learn: every description says what its answer is for', (t) => {
         learnTree.description,
         learnNode.description,
         learnExample.description,
-    ].every((description) => isString(description) && description.length > 40);
+    ].every(isStringAndLongDescription);
     
     t.ok(result);
     t.end();

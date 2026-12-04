@@ -10,6 +10,9 @@ import NewButton from './NewButton.tsx';
 import SnippetButton from './SnippetButton.tsx';
 import {ToolbarMenuProvider} from '../../store/ToolbarMenuContext.tsx';
 
+const isEnabled = (item) => !item.disabled;
+const isNotDisabled = (item) => item.disabled;
+
 const noop = () => {};
 
 // jsdom does not load stylesheets on its own, so the real rules are injected
@@ -175,7 +178,7 @@ test('NewButton: all items disabled when saving', (t) => {
     });
     openNew();
     
-    const result = (screen.getAllByRole('menuitem') as HTMLButtonElement[]).every((item) => item.disabled);
+    const result = (screen.getAllByRole('menuitem') as HTMLButtonElement[]).every(isNotDisabled);
     
     cleanup();
     
@@ -189,7 +192,7 @@ test('NewButton: all items disabled when forking', (t) => {
     });
     openNew();
     
-    const result = (screen.getAllByRole('menuitem') as HTMLButtonElement[]).every((item) => item.disabled);
+    const result = (screen.getAllByRole('menuitem') as HTMLButtonElement[]).every(isNotDisabled);
     
     cleanup();
     
@@ -204,7 +207,7 @@ test('NewButton: all items enabled when not saving or forking', (t) => {
     });
     openNew();
     
-    const result = (screen.getAllByRole('menuitem') as HTMLButtonElement[]).every((item) => !item.disabled);
+    const result = (screen.getAllByRole('menuitem') as HTMLButtonElement[]).every(isEnabled);
     
     cleanup();
     

@@ -11,6 +11,7 @@ import {
     type Page,
 } from './test.ts';
 
+const isGreaterThanFourMatchesClosingBrace = (line, idx) => idx > 4 && line.trim() === '}';
 const isNotEmpty = (line: string) => line.trim().length > 0;
 
 test('renders the editor application', async ({page}) => {
@@ -120,7 +121,9 @@ test('vim mode works after switching keymap away and back', async ({page}) => {
     await press('Escape');
     
     // let the 200ms `onContentChange` debounce (see Editor.tsx) settle before
+    
     // issuing more edits, otherwise the delayed sync of `value` back into the
+    
     // editor can race with the 'x' below and leave stray blank lines.
     await page.waitForTimeout(200);
     
@@ -187,7 +190,7 @@ test('vim paste preserves yanked line indentation', async ({page}) => {
     await press('p');
     
     const lines = (await read()).split('\n');
-    const closingBraceLine = lines.find((line, idx) => idx > 4 && line.trim() === '}');
+    const closingBraceLine = lines.find(isGreaterThanFourMatchesClosingBrace);
     
     expect(closingBraceLine).toBe('    }');
 });

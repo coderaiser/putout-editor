@@ -18,6 +18,10 @@ import {
     createRules,
 } from '../lib/config.js';
 
+const isDefinePlugin = (plugin) => nameOf(plugin) === 'DefinePlugin';
+const isHtmlWebpackPlugin = (plugin) => nameOf(plugin) === 'HtmlWebpackPlugin';
+const isCssExtractRspackPlugin = (plugin) => nameOf(plugin) === 'CssExtractRspackPlugin';
+
 class Plugin {
     args: unknown[];
     constructor(...args: unknown[]) {
@@ -223,8 +227,8 @@ test('builder: config: createPlugins: names', (t) => {
 
 test('builder: config: createPlugins: html and css use the prefix', (t) => {
     const plugins = createPluginsOf() as Plugin[];
-    const css = plugins.find((plugin) => nameOf(plugin) === 'CssExtractRspackPlugin');
-    const html = plugins.find((plugin) => nameOf(plugin) === 'HtmlWebpackPlugin');
+    const css = plugins.find(isCssExtractRspackPlugin);
+    const html = plugins.find(isHtmlWebpackPlugin);
     
     const result = [css && css.args, html && html.args];
     const expected = [
@@ -258,7 +262,7 @@ test('builder: config: createPlugins: API_HOST', (t) => {
         API_HOST: 'http://localhost',
     }, () => createPluginsOf()) as Plugin[];
     
-    const [{args}] = plugins.filter((plugin) => nameOf(plugin) === 'DefinePlugin');
+    const [{args}] = plugins.filter(isDefinePlugin);
     
     const expected = [{
         'process.env.API_HOST': '"http://localhost"',

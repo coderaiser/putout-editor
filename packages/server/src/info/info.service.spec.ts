@@ -1,6 +1,9 @@
 import {test, stub} from 'supertape';
 import {InfoService} from './info.service.ts';
 
+const isQueryStep = (step) => step.includes('query');
+const isFindPlaces = (step) => step.includes('find_places');
+
 function makeInfoService() {
     const parseService = {
         documentation: stub().returns({
@@ -46,7 +49,7 @@ test('info service: workflow mentions find_places', (t) => {
     const result = makeInfoService()
         .info()
         .workflow
-        .some((step) => step.includes('find_places'));
+        .some(isFindPlaces);
     
     t.ok(result);
     t.end();
@@ -56,7 +59,7 @@ test('info service: workflow mentions query', (t) => {
     const result = makeInfoService()
         .info()
         .workflow
-        .some((step) => step.includes('query'));
+        .some(isQueryStep);
     
     t.ok(result);
     t.end();

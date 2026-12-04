@@ -4,6 +4,9 @@ import pkg from '../package.json' with {
     type: 'json',
 };
 
+const isNotInDeclared = (declared) => (name) => !declared.includes(name);
+const isRegExpTest = (name) => (regExp) => regExp.test(name);
+
 type Plugin = {
     name: string;
     _args: unknown[];
@@ -25,8 +28,8 @@ const replaced = plugins
     .filter(isPlugin('NormalModuleReplacementPlugin'))
     .map(getReplaced);
 
-const isIgnored = (name: string) => ignored.some((regExp) => regExp.test(name));
-const isReplaced = (name: string) => replaced.some((regExp) => regExp.test(name));
+const isIgnored = (name: string) => ignored.some(isRegExpTest(name));
+const isReplaced = (name: string) => replaced.some(isRegExpTest(name));
 
 test('client: rspack: hermes-parser is not in the bundle', (t) => {
     const result = isIgnored('hermes-parser');
@@ -87,7 +90,7 @@ test('client: rspack: each fallback module is declared in package.json', (t) => 
         .filter(isString)
         .map(getPackageName);
     
-    const result = names.filter((name) => !declared.includes(name));
+    const result = names.filter(isNotInDeclared(declared));
     const expected: string[] = [];
     
     t.deepEqual(result, expected);

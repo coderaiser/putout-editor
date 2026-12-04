@@ -19,6 +19,8 @@ import {
  */
 import type {Message} from './state.ts';
 
+const extractId = ({id}) => id;
+
 export const learnOpen = createAsyncThunk('chat/learnOpen', async (node: FlatLearnNode) => node);
 
 export interface ChatAppState {
@@ -88,7 +90,7 @@ const without = (messages: Message[], message: Message): Message[] => [
  * Message ids are a counter: specs can predict it. It starts at the highest
  * seeded id, so a new message does not repeat a seeded `key`.
  */
-export const highestId = (messages: Message[]): number => Math.max(...messages.map(({id}) => id));
+export const highestId = (messages: Message[]): number => Math.max(...messages.map(extractId));
 
 let seq = highestId(initialState.messages);
 

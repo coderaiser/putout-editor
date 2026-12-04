@@ -8,6 +8,8 @@ import type {FlatNode} from '@putout/editor-commands';
 import AstRow from './AstRow.tsx';
 import {caretOf, connectorsOf} from './TreeRow.tsx';
 
+const isClassContainsName = (name) => ({classList}) => classList.contains(name);
+
 const read = (selector: string) => {
     const element = document.querySelector(selector);
     
@@ -557,7 +559,7 @@ test('AstRow: connectors are rendered before the caret', (t) => {
     
     const row = document.querySelector('[data-testid="ast-row"]') as HTMLElement;
     const children = [...row.children];
-    const at = (name: string) => children.findIndex(({classList}) => classList.contains(name));
+    const at = (name: string) => children.findIndex(isClassContainsName(name));
     
     const result = {
         connectorsBeforeCaret: at('ast-row__connectors') < at('ast-row__caret'),

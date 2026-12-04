@@ -3,6 +3,16 @@ import {type ParserOptions, parse} from '@babel/parser';
 import {flattenAst} from './flat.ts';
 import type {FlatNode} from './state.types.ts';
 
+const isProgram = ({type}) => type === 'Program';
+const IsIdentifier = ({type}) => type === 'Identifier';
+const IsStringLiteral = ({type}) => type === 'StringLiteral';
+const isExpressionStatement = ({type}) => type === 'ExpressionStatement';
+const isMemberExpression = ({type}) => type === 'MemberExpression';
+const isCallExpression = ({type}) => type === 'CallExpression';
+
+const extractDepth = ({depth}) => depth;
+const extractKey = ({key}) => key;
+
 const parseOptions: ParserOptions = {
     sourceType: 'module',
     plugins: ['jsx', 'typescript'],
@@ -58,7 +68,7 @@ test('flat: walks body in source order', (t) => {
 });
 
 test('flat: each node carries its key in the parent', (t) => {
-    const result = toFile('const a = 1;').map(({key}) => key);
+    const result = toFile('const a = 1;').map(extractKey);
     const expected = [
         '',
         'body[0]',
@@ -72,7 +82,7 @@ test('flat: each node carries its key in the parent', (t) => {
 });
 
 test('flat: depth increments per level', (t) => {
-    const result = toFile('const a = 1;').map(({depth}) => depth);
+    const result = toFile('const a = 1;').map(extractDepth);
     const expected = [
         0,
         1,
@@ -86,7 +96,7 @@ test('flat: depth increments per level', (t) => {
 });
 
 test('flat: the identifier carries its name as detail', (t) => {
-    const result = toFile('const a = 1;').find(({type}) => type === 'Identifier');
+    const result = toFile('const a = 1;').find(IsIdentifier);
     const expected = '"a"';
     
     t.equal(result && result.detail, expected);
@@ -94,7 +104,7 @@ test('flat: the identifier carries its name as detail', (t) => {
 });
 
 test('flat: a string literal carries its value as detail', (t) => {
-    const result = toFile('const a = "x";').find(({type}) => type === 'StringLiteral');
+    const result = toFile('const a = "x";').find(IsStringLiteral);
     const expected = '"x"';
     
     t.equal(result && result.detail, expected);
@@ -102,7 +112,7 @@ test('flat: a string literal carries its value as detail', (t) => {
 });
 
 test('flat: a call node carries its callee name as detail', (t) => {
-    const result = toFile('add(1);').find(({type}) => type === 'CallExpression');
+    const result = toFile('add(1);').find(isCallExpression);
     const expected = 'add';
     
     t.equal(result && result.detail, expected);
@@ -110,7 +120,7 @@ test('flat: a call node carries its callee name as detail', (t) => {
 });
 
 test('flat: a member expression carries the whole text as detail', (t) => {
-    const result = toFile('a.b;').find(({type}) => type === 'MemberExpression');
+    const result = toFile('a.b;').find(isMemberExpression);
     const expected = 'a.b';
     
     t.equal(result && result.detail, expected);
@@ -190,7 +200,7 @@ test('flat: a node with no type has no detail', (t) => {
         expression: {
             loc: span(0, 3),
         },
-    }, 'a.b;').find(({type}) => type === 'ExpressionStatement');
+    }, 'a.b;').find(isExpressionStatement);
     
     const expected = '';
     
@@ -214,7 +224,7 @@ test('flat: a detail at the cap is left alone', (t) => {
 });
 
 test('flat: a detail over the cap is cut and marked', (t) => {
-    const [node] = toFile(`const a = "${'x'.repeat(200)}";`).filter(({type}) => type === 'StringLiteral');
+    const [node] = toFile(`const a = "${'x'.repeat(200)}";`).filter(IsStringLiteral);
     const result = {
         length: node.detail.length,
         marked: node.detail.endsWith('…'),
@@ -247,7 +257,7 @@ test('flat: the cap counts the quotes and the ellipsis', (t) => {
  * not about string literals.
  */
 test('flat: a long identifier is capped too', (t) => {
-    const [node] = toFile(`const ${'a'.repeat(200)} = 1;`).filter(({type}) => type === 'Identifier');
+    const [node] = toFile(`const ${'a'.repeat(200)} = 1;`).filter(IsIdentifier);
     const result = node.detail.length;
     const expected = 32;
     
@@ -263,7 +273,7 @@ test('flat: a long identifier is capped too', (t) => {
  * no other symptom.
  */
 test('flat: a structural node still has no detail at all', (t) => {
-    const [node] = toFile(`const a = "${'x'.repeat(200)}";`).filter(({type}) => type === 'Program');
+    const [node] = toFile(`const a = "${'x'.repeat(200)}";`).filter(isProgram);
     const result = node.detail;
     const expected = '';
     

@@ -6,6 +6,8 @@ import {
 } from './index.ts';
 import type {Command} from '../state.types.ts';
 
+const isNotInData = (data) => (name) => !data.includes(`/${name} `);
+
 test('index: every key equals its own command name', (t) => {
     const expected: string[] = [];
     
@@ -52,7 +54,7 @@ test('index: help lists every command in the map', (t) => {
 
 test('index: help names every command', (t) => {
     const data = dataOf(runHelp());
-    const result = [...commands.keys()].filter((name) => !data.includes(`/${name} `));
+    const result = [...commands.keys()].filter(isNotInData(data));
     const expected: string[] = [];
     
     t.deepEqual(result, expected);

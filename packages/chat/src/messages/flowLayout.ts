@@ -1,5 +1,7 @@
 import type {Block, Succ} from '@putout/flow';
 
+const createIdRowTuple = ({id}, row) => [id, row];
+
 export const PAD = 12;
 export const NODE_WIDTH = 160;
 export const NODE_HEIGHT = 28;
@@ -94,7 +96,7 @@ const pathOf = (fromRow: number, toRow: number): Omit<FlowEdge, 'from' | 'to' | 
  * to its pane with `viewBox` and never needs a horizontal scroll.
  */
 export const layoutOf = (blocks: Block[]): FlowLayout => {
-    const rows = new Map(blocks.map(({id}, row) => [id, row]));
+    const rows = new Map(blocks.map(createIdRowTuple));
     const exitRow = blocks.length;
     const rowOf = (id: NodeId) => id === 'exit' ? exitRow : rows.get(id) as number;
     

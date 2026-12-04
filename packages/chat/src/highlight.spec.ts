@@ -1,6 +1,8 @@
 import {test} from 'supertape';
 import {escHtml, highlight} from './highlight.ts';
 
+const isResultIncludesSpan = (result) => (span) => result.includes(span);
+
 test('highlight: escHtml escapes &', (t) => {
     const result = escHtml('a&b');
     const expected = 'a&amp;b';
@@ -113,7 +115,7 @@ test('highlight: interface is a keyword and its members are TS tokens', (t) => {
         '<span class="tok-typeName">string</span>',
     ];
     
-    t.ok(expected.every((span) => result.includes(span)));
+    t.ok(expected.every(isResultIncludesSpan(result)));
     t.end();
 });
 
@@ -125,7 +127,7 @@ test('highlight: a type alias keyword is not a variable name', (t) => {
         '<span class="tok-typeName">A</span>',
     ];
     
-    t.ok(expected.every((span) => result.includes(span)));
+    t.ok(expected.every(isResultIncludesSpan(result)));
     t.end();
 });
 
@@ -138,7 +140,7 @@ test('highlight: an enum is a keyword and its members are property names', (t) =
         '<span class="tok-propertyName">Red</span>',
     ];
     
-    t.ok(expected.every((span) => result.includes(span)));
+    t.ok(expected.every(isResultIncludesSpan(result)));
     t.end();
 });
 
@@ -159,7 +161,7 @@ test('highlight: satisfies is a keyword and its target a type name', (t) => {
         '<span class="tok-typeName">Foo</span>',
     ];
     
-    t.ok(expected.every((span) => result.includes(span)));
+    t.ok(expected.every(isResultIncludesSpan(result)));
     t.end();
 });
 
@@ -171,6 +173,6 @@ test('highlight: implements is a keyword and its target a type name', (t) => {
         '<span class="tok-typeName">I</span>',
     ];
     
-    t.ok(expected.every((span) => result.includes(span)));
+    t.ok(expected.every(isResultIncludesSpan(result)));
     t.end();
 });

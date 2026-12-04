@@ -22,6 +22,8 @@ import Input, {
     wantsLineNumbers,
 } from './Input.tsx';
 
+const isInputBox = ({classList}) => classList.contains('input__box');
+const isInputSend = ({classList}) => classList.contains('input__send');
 const sent: string[] = [];
 const push = sent.push.bind(sent);
 
@@ -1000,7 +1002,7 @@ test('Input: the send button is a sibling of the textarea inside .input', async 
         // be its child and not a child of something else.
         insideInput: parent.classList.contains('input'),
         // after the textarea in source order, so it paints over it
-        afterBox: children.findIndex(({classList}) => classList.contains('input__send')) > children.findIndex(({classList}) => classList.contains('input__box')),
+        afterBox: children.findIndex(isInputSend) > children.findIndex(isInputBox),
     };
     
     const expected = {

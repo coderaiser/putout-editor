@@ -1,6 +1,10 @@
 import {readFile} from 'node:fs/promises';
 import {test} from 'supertape';
 
+const isLightCategory = (light) => (category) => !light[category];
+const isLessThan4point5 = (dark) => (category) => dark[category] < 4.5;
+const parseIntToFloat = (full) => (at) => Number.parseInt(full.slice(at, at + 2), 16) / 255;
+
 /**
  * Check the dark palette by WCAG 2.1 contrast, not by hex. The background is
  * `--color-bg-editor` from the dark block of `chat.css`, read from the file.
@@ -51,7 +55,7 @@ const luminance = (hex: string): number => {
             .join('')
         : value;
     
-    const [r, g, b] = [0, 2, 4].map((at) => Number.parseInt(full.slice(at, at + 2), 16) / 255);
+    const [r, g, b] = [0, 2, 4].map(parseIntToFloat(full));
     
     return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
 };
@@ -131,7 +135,7 @@ test('AstTree: every dark category colour is readable on the dark tree', async (
     // dimming rather than a description of the current palette.
     const unreadable = Object
         .keys(dark)
-        .filter((category) => dark[category] < 4.5);
+        .filter(isLessThan4point5(dark));
     
     const expected: string[] = [];
     
@@ -176,7 +180,7 @@ test('AstTree: the light palette still declares all seven categories', async (t)
         ...tokensOf(ast, '.ast'),
     };
     
-    const missing = CATEGORIES.filter((category) => !light[category]);
+    const missing = CATEGORIES.filter(isLightCategory(light));
     const expected: string[] = [];
     
     t.deepEqual(missing, expected);

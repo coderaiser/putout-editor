@@ -6,6 +6,26 @@ import {
     schema,
 } from './formats.ts';
 
+const isJavascript = ({id}: {id: string;}) => id === 'javascript';
+
+const isAstString = ({ast}: {ast?: string;}) => Boolean(ast);
+
+const isSourceBoolean = ({source}: {source?: string;}) => Boolean(source);
+
+const isMarkdownMatching = ({id}: {id: string;}) => id === 'markdown';
+
+const isIdMatchCss = ({id}: {id: string;}) => id === 'css';
+
+const extractId = ({id}: {id: string;}) => id;
+
+const isNotJavaScript = ({id}: {id: string;}) => id !== 'javascript';
+
+const isWrapperStartsWithPutoutProcessor = ({wrapper}: {wrapper: string;}) => wrapper.startsWith('__putout_processor_');
+
+const isOperatorBoolean = ({operator}: {operator: string;}) => Boolean(operator);
+
+const isIdValid = ({id}: {id: string;}) => Boolean(id);
+
 const parse = () => JSON.parse(handler().content[0].text);
 
 test('local formats: name is \'formats\'', (t) => {
@@ -27,14 +47,14 @@ test('local formats: takes no arguments', (t) => {
 });
 
 test('local formats: every format has an id', (t) => {
-    const result = parse().every(({id}: {id: string;}) => Boolean(id));
+    const result = parse().every(isIdValid);
     
     t.ok(result);
     t.end();
 });
 
 test('local formats: javascript needs no wrapper', (t) => {
-    const [javascript] = parse().filter(({id}: {id: string;}) => id === 'javascript');
+    const [javascript] = parse().filter(isJavascript);
     const result = javascript.wrapper;
     
     t.notOk(result);
@@ -42,7 +62,7 @@ test('local formats: javascript needs no wrapper', (t) => {
 });
 
 test('local formats: markdown is present with its operator', (t) => {
-    const [markdown] = parse().filter(({id}: {id: string;}) => id === 'markdown');
+    const [markdown] = parse().filter(isMarkdownMatching);
     const result = markdown.operator;
     
     t.equal(result, '__markdown');
@@ -50,7 +70,7 @@ test('local formats: markdown is present with its operator', (t) => {
 });
 
 test('local formats: markdown fixture uses the processor wrapper', (t) => {
-    const [markdown] = parse().filter(({id}: {id: string;}) => id === 'markdown');
+    const [markdown] = parse().filter(isMarkdownMatching);
     const result = markdown.fixture.startsWith('__putout_processor_markdown([');
     
     t.ok(result);
@@ -59,8 +79,8 @@ test('local formats: markdown fixture uses the processor wrapper', (t) => {
 
 test('local formats: non-javascript formats all carry an operator', (t) => {
     const result = parse()
-        .filter(({id}: {id: string;}) => id !== 'javascript')
-        .every(({operator}: {operator: string;}) => Boolean(operator));
+        .filter(isNotJavaScript)
+        .every(isOperatorBoolean);
     
     t.ok(result);
     t.end();
@@ -68,8 +88,8 @@ test('local formats: non-javascript formats all carry an operator', (t) => {
 
 test('local formats: every non-javascript wrapper names its processor', (t) => {
     const result = parse()
-        .filter(({id}: {id: string;}) => id !== 'javascript')
-        .every(({wrapper}: {wrapper: string;}) => wrapper.startsWith('__putout_processor_'));
+        .filter(isNotJavaScript)
+        .every(isWrapperStartsWithPutoutProcessor);
     
     t.ok(result);
     t.end();
@@ -77,7 +97,7 @@ test('local formats: every non-javascript wrapper names its processor', (t) => {
 
 test('local formats: covers every processor the client templates use', (t) => {
     const result = parse()
-        .map(({id}: {id: string;}) => id)
+        .map(extractId)
         .sort();
     
     const expected = [
@@ -102,7 +122,7 @@ test('local formats: covers every processor the client templates use', (t) => {
  * `ast` names its source package.
  */
 test('local formats: css says how to reach a declaration', (t) => {
-    const [css] = parse().filter(({id}: {id: string;}) => id === 'css');
+    const [css] = parse().filter(isIdMatchCss);
     const result = css.ast;
     
     // No metacharacters here on purpose. `t.match` compiles a real RegExp, and a
@@ -115,7 +135,7 @@ test('local formats: css says how to reach a declaration', (t) => {
 });
 
 test('local formats: css names the rule pattern key a matcher uses', (t) => {
-    const [css] = parse().filter(({id}: {id: string;}) => id === 'css');
+    const [css] = parse().filter(isIdMatchCss);
     const result = css.ast.includes('rule(');
     
     t.ok(result);
@@ -128,7 +148,7 @@ test('local formats: css names the rule pattern key a matcher uses', (t) => {
  * `[full-start]` and one that cannot.
  */
 test('local formats: css names the bracketed value nodes', (t) => {
-    const [css] = parse().filter(({id}: {id: string;}) => id === 'css');
+    const [css] = parse().filter(isIdMatchCss);
     const result = css.ast.includes('brackets');
     
     t.ok(result);
@@ -137,6 +157,7 @@ test('local formats: css names the bracketed value nodes', (t) => {
 
 test('local formats: css names declaration and how to read one', (t) => {
     const [css] = parse().filter(({id}: {id: string;}) => id === 'css');
+    
     const result = css.ast.includes('arguments[0]');
     
     t.ok(result);
@@ -144,7 +165,7 @@ test('local formats: css names declaration and how to read one', (t) => {
 });
 
 test('local formats: markdown says how to reach a heading', (t) => {
-    const [markdown] = parse().filter(({id}: {id: string;}) => id === 'markdown');
+    const [markdown] = parse().filter(isMarkdownMatching);
     const result = markdown.ast;
     
     t.match(result, 'heading');
@@ -152,7 +173,7 @@ test('local formats: markdown says how to reach a heading', (t) => {
 });
 
 test('local formats: css names the npm parser it came from', (t) => {
-    const [css] = parse().filter(({id}: {id: string;}) => id === 'css');
+    const [css] = parse().filter(isIdMatchCss);
     const result = css.source;
     
     t.match(result, 'happy-style');
@@ -160,7 +181,7 @@ test('local formats: css names the npm parser it came from', (t) => {
 });
 
 test('local formats: markdown names the npm parser it came from', (t) => {
-    const [markdown] = parse().filter(({id}: {id: string;}) => id === 'markdown');
+    const [markdown] = parse().filter(isMarkdownMatching);
     const result = markdown.source;
     
     t.match(result, 'happy-mark');
@@ -169,15 +190,15 @@ test('local formats: markdown names the npm parser it came from', (t) => {
 
 test('local formats: every ast names the package it came from', (t) => {
     const result = parse()
-        .filter(({ast}: {ast?: string;}) => Boolean(ast))
-        .every(({source}: {source?: string;}) => Boolean(source));
+        .filter(isAstString)
+        .every(isSourceBoolean);
     
     t.ok(result);
     t.end();
 });
 
 test('local formats: javascript needs no ast, it is the reference', (t) => {
-    const [javascript] = parse().filter(({id}: {id: string;}) => id === 'javascript');
+    const [javascript] = parse().filter(isJavascript);
     const result = javascript.ast;
     
     t.notOk(result);

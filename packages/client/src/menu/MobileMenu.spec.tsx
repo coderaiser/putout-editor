@@ -10,6 +10,27 @@ import {makeStore, type TestStore} from '#test/store';
 import {type Revision} from '#store';
 import MobileMenu from './MobileMenu.tsx';
 
+const isNotPanX = (line) => !line.includes('pan-x');
+const isPinchZoomExcluded = (line) => !line.includes('pinch-zoom');
+const isTouchActionPan = (line) => line.includes('touch-action: pan-');
+const isReplacerContains = (b) => b.textContent && b.textContent.includes('Replacer');
+const isResetContained = (a) => a.type && a.type.includes('reset');
+const isJSONButton = (b) => b.textContent && b.textContent.trim() === 'JSON';
+
+const isTextContainsSave = (b) => b.textContent && b.textContent.includes('Save');
+
+const isTypeSnippetSave = (a) => a.type === 'snippet/save';
+const isForkFound = (b) => b.textContent && b.textContent.includes('Fork');
+
+const isShareable = (b) => b.textContent && b.textContent.includes('Share');
+
+const isTextContentIncludesSettings = (b) => b.textContent && b.textContent.includes('Settings');
+const isNotSettings = (li) => !(li.textContent && li.textContent.includes('Settings'));
+const isTypeSettings = (a) => a.type && (a.type.includes('settings') || a.type.includes('Settings'));
+
+const isSetParserOrParser = (a) => a.type && (a.type.includes('setParser') || a.type.includes('parser'));
+const isShareType = (a) => a.type && (a.type.includes('share') || a.type.includes('Share'));
+
 const loadCss = (file: string) => {
     if (document.getElementById(`test-css-${file}`))
         return;
@@ -135,10 +156,10 @@ test('MobileMenu: Snippet Save dispatches snippet/save payload=false', (t) => {
     
     fireEvent.pointerUp(container.querySelectorAll('.mobile-dropdown__trigger')[0]);
     const buttons = container.querySelectorAll('.mobile-dropdown__menu button');
-    const saveBtn = [...buttons].find((b) => b.textContent && b.textContent.includes('Save'));
+    const saveBtn = [...buttons].find(isTextContainsSave);
     
     fireEvent.click(saveBtn!);
-    const action = actions.find((a) => a.type === 'snippet/save');
+    const action = actions.find(isTypeSnippetSave);
     
     unmount();
     cleanup();
@@ -153,10 +174,10 @@ test('MobileMenu: Snippet Share dispatches openShareDialog', (t) => {
     
     fireEvent.pointerUp(container.querySelectorAll('.mobile-dropdown__trigger')[0]);
     const buttons = container.querySelectorAll('.mobile-dropdown__menu button');
-    const shareBtn = [...buttons].find((b) => b.textContent && b.textContent.includes('Share'));
+    const shareBtn = [...buttons].find(isShareable);
     
     fireEvent.click(shareBtn!);
-    const action = actions.find((a) => a.type && (a.type.includes('share') || a.type.includes('Share')));
+    const action = actions.find(isShareType);
     
     unmount();
     cleanup();
@@ -217,7 +238,7 @@ test('MobileMenu: Parser dropdown clicking parser dispatches setParser', (t) => 
     const firstParser = container.querySelector('.mobile-dropdown__menu button');
     
     fireEvent.click(firstParser!);
-    const action = actions.find((a) => a.type && (a.type.includes('setParser') || a.type.includes('parser')));
+    const action = actions.find(isSetParserOrParser);
     
     unmount();
     cleanup();
@@ -232,10 +253,10 @@ test('MobileMenu: Parser Settings dispatches openSettingsDialog', (t) => {
     
     fireEvent.pointerUp(container.querySelectorAll('.mobile-dropdown__trigger')[1]);
     const buttons = container.querySelectorAll('.mobile-dropdown__menu button');
-    const settingsBtn = [...buttons].find((b) => b.textContent && b.textContent.includes('Settings'));
+    const settingsBtn = [...buttons].find(isTextContentIncludesSettings);
     
     fireEvent.click(settingsBtn!);
-    const action = actions.find((a) => a.type && (a.type.includes('settings') || a.type.includes('Settings')));
+    const action = actions.find(isTypeSettings);
     
     unmount();
     cleanup();
@@ -258,7 +279,7 @@ test('MobileMenu: Parser dropdown lists parsers from category', (t) => {
     const {container, unmount} = renderMenu();
     fireEvent.pointerUp(container.querySelectorAll('.mobile-dropdown__trigger')[1]);
     
-    const parserItems = [...container.querySelectorAll('.mobile-dropdown__menu li')].filter((li) => !(li.textContent && li.textContent.includes('Settings')));
+    const parserItems = [...container.querySelectorAll('.mobile-dropdown__menu li')].filter(isNotSettings);
     
     const names = [];
     
@@ -283,7 +304,7 @@ test('MobileMenu: parser Settings button enabled when hasSettings returns true',
     fireEvent.pointerUp(container.querySelectorAll('.mobile-dropdown__trigger')[1]);
     
     const buttons = [...container.querySelectorAll('.mobile-dropdown__menu button')];
-    const settingsBtn = buttons.find((b) => b.textContent && b.textContent.includes('Settings')) as HTMLButtonElement | undefined;
+    const settingsBtn = buttons.find(isTextContentIncludesSettings) as HTMLButtonElement | undefined;
     
     unmount();
     cleanup();
@@ -300,7 +321,7 @@ test('MobileMenu: Snippet New clears location hash', (t) => {
     fireEvent.pointerUp(container.querySelector('[data-testid="new-trigger"]')!);
     
     const buttons = container.querySelectorAll('[data-testid="new-submenu"] button');
-    const replacerBtn = [...buttons].find((b) => b.textContent && b.textContent.includes('Replacer'));
+    const replacerBtn = [...buttons].find(isReplacerContains);
     
     fireEvent.click(replacerBtn!);
     const {hash} = globalThis.location;
@@ -321,10 +342,10 @@ test('MobileMenu: Snippet New dispatches reset when no hash', (t) => {
     fireEvent.pointerUp(container.querySelector('[data-testid="new-trigger"]')!);
     
     const buttons = container.querySelectorAll('[data-testid="new-submenu"] button');
-    const replacerBtn = [...buttons].find((b) => b.textContent && b.textContent.includes('Replacer'));
+    const replacerBtn = [...buttons].find(isReplacerContains);
     
     fireEvent.click(replacerBtn!);
-    const action = actions.find((a) => a.type && a.type.includes('reset'));
+    const action = actions.find(isResetContained);
     
     unmount();
     cleanup();
@@ -338,7 +359,7 @@ test('MobileMenu: Snippet Share renders share svg icon', (t) => {
     
     fireEvent.pointerUp(container.querySelectorAll('.mobile-dropdown__trigger')[0]);
     const buttons = container.querySelectorAll('.mobile-dropdown__menu button');
-    const shareBtn = [...buttons].find((b) => b.textContent && b.textContent.includes('Share'));
+    const shareBtn = [...buttons].find(isShareable);
     
     const svg = shareBtn && shareBtn.querySelector('svg');
     
@@ -360,7 +381,7 @@ test('MobileMenu: Snippet shows Fork when can fork and not save', (t) => {
     
     fireEvent.pointerUp(container.querySelectorAll('.mobile-dropdown__trigger')[0]);
     const buttons = container.querySelectorAll('.mobile-dropdown__menu button');
-    const forkBtn = [...buttons].find((b) => b.textContent && b.textContent.includes('Fork'));
+    const forkBtn = [...buttons].find(isForkFound);
     
     t.ok(forkBtn);
     unmount();
@@ -379,10 +400,10 @@ test('MobileMenu: Snippet Fork dispatches snippet/save payload=true', (t) => {
     
     fireEvent.pointerUp(container.querySelectorAll('.mobile-dropdown__trigger')[0]);
     const buttons = container.querySelectorAll('.mobile-dropdown__menu button');
-    const forkBtn = [...buttons].find((b) => b.textContent && b.textContent.includes('Fork'));
+    const forkBtn = [...buttons].find(isForkFound);
     
     fireEvent.click(forkBtn!);
-    const action = actions.find((a) => a.type === 'snippet/save');
+    const action = actions.find(isTypeSnippetSave);
     
     unmount();
     cleanup();
@@ -400,7 +421,7 @@ test('MobileMenu: Snippet shows loader while saving', (t) => {
     
     fireEvent.pointerUp(container.querySelectorAll('.mobile-dropdown__trigger')[0]);
     const buttons = container.querySelectorAll('.mobile-dropdown__menu button');
-    const saveBtn = [...buttons].find((b) => b.textContent && b.textContent.includes('Save'));
+    const saveBtn = [...buttons].find(isTextContainsSave);
     
     t.ok(saveBtn && saveBtn.querySelector('svg'));
     unmount();
@@ -417,7 +438,7 @@ test('MobileMenu: Snippet save button disabled while saving', (t) => {
     
     fireEvent.pointerUp(container.querySelectorAll('.mobile-dropdown__trigger')[0]);
     const buttons = container.querySelectorAll('.mobile-dropdown__menu button');
-    const saveBtn = [...buttons].find((b) => b.textContent && b.textContent.includes('Save')) as HTMLButtonElement | undefined;
+    const saveBtn = [...buttons].find(isTextContainsSave) as HTMLButtonElement | undefined;
     
     t.ok(saveBtn && saveBtn.disabled);
     unmount();
@@ -544,10 +565,10 @@ test('MobileMenu: picking Replacer dispatches reset with template', (t) => {
     
     fireEvent.pointerUp(container.querySelectorAll('.mobile-dropdown__trigger')[0]);
     fireEvent.pointerUp(container.querySelector('[data-testid="new-trigger"]')!);
-    const replacerBtn = [...container.querySelectorAll('[data-testid="new-submenu"] button')].find((b) => b.textContent && b.textContent.includes('Replacer'));
+    const replacerBtn = [...container.querySelectorAll('[data-testid="new-submenu"] button')].find(isReplacerContains);
     
     fireEvent.click(replacerBtn!);
-    const action = actions.find((a) => a.type && a.type.includes('reset'));
+    const action = actions.find(isResetContained);
     
     unmount();
     cleanup();
@@ -599,10 +620,10 @@ test('MobileMenu: picking JSON dispatches reset with __json template', (t) => {
     
     fireEvent.pointerUp(container.querySelectorAll('.mobile-dropdown__trigger')[0]);
     fireEvent.pointerUp(container.querySelector('[data-testid="new-trigger"]')!);
-    const jsonBtn = [...container.querySelectorAll('[data-testid="new-submenu"] button')].find((b) => b.textContent && b.textContent.trim() === 'JSON');
+    const jsonBtn = [...container.querySelectorAll('[data-testid="new-submenu"] button')].find(isJSONButton);
     
     fireEvent.click(jsonBtn!);
-    const action = actions.find((a) => a.type && a.type.includes('reset'));
+    const action = actions.find(isResetContained);
     
     unmount();
     cleanup();
@@ -647,7 +668,7 @@ test('MobileMenu: picking Replacer closes the menus', (t) => {
     
     fireEvent.pointerUp(container.querySelectorAll('.mobile-dropdown__trigger')[0]);
     fireEvent.pointerUp(container.querySelector('[data-testid="new-trigger"]')!);
-    const replacerBtn = [...container.querySelectorAll('[data-testid="new-submenu"] button')].find((b) => b.textContent && b.textContent.includes('Replacer'));
+    const replacerBtn = [...container.querySelectorAll('[data-testid="new-submenu"] button')].find(isReplacerContains);
     
     fireEvent.click(replacerBtn!);
     
@@ -692,18 +713,18 @@ const touchActionRules = () => {
     
     return source
         .split('\n')
-        .filter((line) => line.includes('touch-action: pan-'));
+        .filter(isTouchActionPan);
 };
 
 test('mobile.css: editor keeps pinch zoom while panning', (t) => {
-    const blocked = touchActionRules().filter((line) => !line.includes('pinch-zoom'));
+    const blocked = touchActionRules().filter(isPinchZoomExcluded);
     
     t.deepEqual(blocked, []);
     t.end();
 });
 
 test('mobile.css: editor pans horizontally, a long line or error message scrolls', (t) => {
-    const blocked = touchActionRules().filter((line) => !line.includes('pan-x'));
+    const blocked = touchActionRules().filter(isNotPanX);
     
     t.deepEqual(blocked, []);
     t.end();

@@ -9,6 +9,8 @@ import {makeStore, type TestStore} from '#test/store';
 import {type Revision} from '#store';
 import ShareDialog from './ShareDialog.tsx';
 
+const isCheckPath = (input) => (input as HTMLInputElement).value === '#/gist/abc' || (input as HTMLInputElement).value === '#/gist/abc/latest' || (input as HTMLInputElement).value.startsWith('<script');
+
 const makeSnippet = (): Revision => ({
     canSave: () => true,
     getSnippetID: () => 'snippet-id',
@@ -126,7 +128,7 @@ test('ShareDialog: focus on input selects value', (t) => {
     
     const selected = Array
         .from(inputs)
-        .every((input) => (input as HTMLInputElement).value === '#/gist/abc' || (input as HTMLInputElement).value === '#/gist/abc/latest' || (input as HTMLInputElement).value.startsWith('<script'));
+        .every(isCheckPath);
     
     cleanup();
     

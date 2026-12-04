@@ -7,6 +7,18 @@ import {TbMoon, TbSun} from 'react-icons/tb';
 import cx from 'classnames';
 import {useToolbarMenu} from '../store/ToolbarMenuContext.tsx';
 
+const mapThemes = (theme, onItemClick) => (t) => (
+    <li
+        key={t}
+        className={cx({
+            selected: t === theme,
+        })}
+        onClick={() => onItemClick(t)}
+    >
+        <button type="button">{t}</button>
+    </li>
+);
+
 const MENU_ID = 'theme';
 
 const THEME_KEY = 'theme';
@@ -80,16 +92,9 @@ export default function ThemeButton() {
             </button>
             {open && (
                 <ul>
-                    {themes.map((t) => (
-                        <li
-                            key={t}
-                            className={cx({
-                                selected: t === theme,
-                            })}
-                            onClick={() => onItemClick(t)}
-                        >
-                            <button type="button">{t}</button>
-                        </li>
+                    {themes.map(mapThemes(
+                        theme,
+                        onItemClick,
                     ))}
                 </ul>
             )}

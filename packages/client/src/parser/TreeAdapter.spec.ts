@@ -9,6 +9,7 @@ import {
     treeAdapterFromParseResult,
 } from './TreeAdapter.ts';
 
+const isKeyPresent = (f) => Boolean(f.key);
 const isUndefined = (a: unknown): a is undefined => typeof a === 'undefined';
 
 const noop = () => {};
@@ -517,7 +518,7 @@ test('TreeAdapter: treeAdapterFromParseResult: getConfigurableFilters filters ou
     }, {});
     
     const filters = adapter.getConfigurableFilters();
-    const result = filters.every((f) => Boolean(f.key));
+    const result = filters.every(isKeyPresent);
     
     t.ok(result);
     t.end();

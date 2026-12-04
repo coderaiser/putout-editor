@@ -11,6 +11,27 @@ import {
     NODE_WIDTH,
 } from './flowLayout.ts';
 
+const writeNodeElement = (node) => (
+    <g key={String(node.id)} data-testid="flow-node" data-terminal={node.terminal || undefined} data-unreachable={node.unreachable || undefined}>
+        <rect className="flow-output__node" x={node.x} y={node.y} width={NODE_WIDTH} height={NODE_HEIGHT} rx={4}/>
+        <text className="flow-output__label" x={node.x + 10} y={node.y + NODE_HEIGHT / 2 + 4}>
+            {node.label}
+        </text>
+    </g>
+);
+
+const writeEdgePath = (edge) => (
+    <g key={`${edge.from}-${String(edge.to)}-${edge.label}`}>
+        <path className="flow-output__edge" d={edge.path} markerEnd="url(#flow-arrow)"/>
+        {edge.label && <text className="flow-output__edge-label" x={edge.labelX} y={edge.labelY}>
+            {edge.label}
+        </text>}
+    </g>
+);
+
+const isIncluded = (text) => ({stmts}) => stmts.includes(text.trim());
+const extractId = ({id}) => id;
+
 export interface FlowBlockProps {
     blocks: Block[];
     source: string;
@@ -28,7 +49,7 @@ export default function FlowBlock({blocks, source, onNavigate}: FlowBlockProps) 
     const layout = layoutOf(blocks);
     const unreachableBlocks = findUnreachable(blocks);
     
-    const unreachableIds = new Set(unreachableBlocks.map(({id}) => id));
+    const unreachableIds = new Set(unreachableBlocks.map(extractId));
     const duplicate = new Set<string>();
     const seen = new Map<string, number>();
     
@@ -57,7 +78,7 @@ export default function FlowBlock({blocks, source, onNavigate}: FlowBlockProps) 
                         const lineNumber = index + 1;
                         
                         // `stmts` are trimmed by the parser, a source line is not
-                        const stmtBlock = blocks.find(({stmts}) => stmts.includes(text.trim()));
+                        const stmtBlock = blocks.find(isIncluded(text));
                         const unreachable = stmtBlock && unreachableIds.has(stmtBlock.id);
                         const dup = duplicate.has(text.trim());
                         
@@ -104,48 +125,8 @@ export default function FlowBlock({blocks, source, onNavigate}: FlowBlockProps) 
                             <polygon points="0,0 6,3 0,6"/>
                         </marker>
                     </defs>
-                    {layout.edges.map((edge) => (
-                        <g key={`${edge.from}-${String(edge.to)}-${edge.label}`}>
-                            <path
-                                className="flow-output__edge"
-                                d={edge.path}
-                                markerEnd="url(#flow-arrow)"
-                            />
-                            {edge.label && (
-                                <text
-                                    className="flow-output__edge-label"
-                                    x={edge.labelX}
-                                    y={edge.labelY}
-                                >
-                                    {edge.label}
-                                </text>
-                            )}
-                        </g>
-                    ))}
-                    {layout.nodes.map((node) => (
-                        <g
-                            key={String(node.id)}
-                            data-testid="flow-node"
-                            data-terminal={node.terminal || undefined}
-                            data-unreachable={node.unreachable || undefined}
-                        >
-                            <rect
-                                className="flow-output__node"
-                                x={node.x}
-                                y={node.y}
-                                width={NODE_WIDTH}
-                                height={NODE_HEIGHT}
-                                rx={4}
-                            />
-                            <text
-                                className="flow-output__label"
-                                x={node.x + 10}
-                                y={node.y + NODE_HEIGHT / 2 + 4}
-                            >
-                                {node.label}
-                            </text>
-                        </g>
-                    ))}
+                    {layout.edges.map(writeEdgePath)}
+                    {layout.nodes.map(writeNodeElement)}
                 </svg>
             </div>
         </div>

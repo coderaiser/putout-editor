@@ -6,6 +6,12 @@ import {
     learnNodes,
 } from './curriculum.ts';
 
+const not = (fn) => (...a) => !fn(...a);
+
+const isAstOrAstStart = (id) => id === 'ast' || id.startsWith('ast/');
+const extractId = ({id}) => id;
+const extractLength = ({id}) => id.split('/').length;
+
 /**
  * Structural checks: each leaf has a body and an example, ids are unique,
  * each `related` id exists. The wording is for review, not for a spec.
@@ -15,7 +21,7 @@ const isLeaf = (node: LearnNode) => !node.children || !node.children.length;
 const all = learnNodes(curriculum);
 
 const leaves = all.filter(isLeaf);
-const containers = all.filter((node) => !isLeaf(node));
+const containers = all.filter(not(isLeaf));
 
 test('curriculum: every node has an id, a label, a summary and a body', (t) => {
     const missing: string[] = [];
@@ -145,7 +151,7 @@ test('curriculum: no node relates to itself', (t) => {
  * The curriculum is a literal, so a depth bound replaces a cycle check.
  */
 test('curriculum: no id is deeper than three segments', (t) => {
-    const result = Math.max(...all.map(({id}) => id.split('/').length));
+    const result = Math.max(...all.map(extractLength));
     const expected = 3;
     
     t.equal(result, expected);
@@ -154,7 +160,7 @@ test('curriculum: no id is deeper than three segments', (t) => {
 
 test('learnNodes: walks parents before their children', (t) => {
     const result = learnNodes(curriculum)
-        .map(({id}) => id)
+        .map(extractId)
         .slice(0, 3);
     
     const expected = [
@@ -187,7 +193,7 @@ test('learnNodes: walks an explicit subtree', (t) => {
     // `ast` itself is in the answer — a subtree walk starts at its root — so the
     // test is "the subtree, and nothing outside it", not "every id is nested".
     const ids = learnNodes([ast]).map(({id}) => id);
-    const result = ids.every((id) => id === 'ast' || id.startsWith('ast/'));
+    const result = ids.every(isAstOrAstStart);
     
     t.ok(result);
     t.end();

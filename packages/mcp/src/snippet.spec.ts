@@ -9,6 +9,12 @@ import {
     setFetcher,
 } from './snippet.ts';
 
+const transformToKeyContent = ([key, content]) => [
+    key, {
+        content,
+    },
+];
+
 const manifest = (v: number) => JSON.stringify({
     v,
     parserID: 'babel',
@@ -27,11 +33,7 @@ const gist = (files: Record<string, string>) => ({
         files: Object.fromEntries(
             Object
                 .entries(files)
-                .map(([key, content]) => [
-                    key, {
-                        content,
-                    },
-                ]),
+                .map(transformToKeyContent),
         ),
     }),
 });

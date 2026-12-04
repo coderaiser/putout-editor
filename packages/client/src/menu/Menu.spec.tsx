@@ -9,6 +9,12 @@ import {makeStore, type TestStore} from '#test/store';
 import {type Revision} from '#store';
 import Menu from './Menu.tsx';
 
+const isPutoutEditorOpenShareDialog = ({type}) => type === 'putoutEditor/openShareDialog';
+const isShareButton = (button) => button.textContent.includes('Share');
+const isTypeSnippetSave = ({type}) => type === 'snippet/save';
+
+const isTextContentEqualToVim = (item) => item.textContent === 'vim';
+
 const makeRevision = (overrides: Partial<Revision> = {}): Revision => ({
     canSave: () => true,
     getSnippetID: () => 'snippet-id',
@@ -133,7 +139,7 @@ test('Menu: keyMap menu item dispatches setKeyMap', (t) => {
     openKeyMap();
     
     const items = document.querySelectorAll('#ToolbarKeyMap li');
-    const vimItem = [...items].find((item) => item.textContent === 'vim');
+    const vimItem = [...items].find(isTextContentEqualToVim);
     
     fireEvent.click(vimItem!);
     
@@ -155,7 +161,7 @@ test('Menu: save button dispatches snippet/save', (t) => {
     
     cleanup();
     
-    const result = actions.some(({type}) => type === 'snippet/save');
+    const result = actions.some(isTypeSnippetSave);
     
     t.ok(result);
     t.end();
@@ -196,7 +202,7 @@ test('Menu: fork button dispatches snippet/save with payload true', (t) => {
     
     cleanup();
     
-    const result = actions.find(({type}) => type === 'snippet/save');
+    const result = actions.find(isTypeSnippetSave);
     
     t.ok(result);
     t.end();
@@ -222,13 +228,13 @@ test('Menu: share button dispatches openShareDialog', (t) => {
     openSnippet();
     
     // The share button is inside SnippetButton
-    const shareButton = [...document.querySelectorAll('#Toolbar button')].find((button) => button.textContent.includes('Share'))!;
+    const shareButton = [...document.querySelectorAll('#Toolbar button')].find(isShareButton)!;
     
     fireEvent.click(shareButton);
     
     cleanup();
     
-    const result = actions.some(({type}) => type === 'putoutEditor/openShareDialog');
+    const result = actions.some(isPutoutEditorOpenShareDialog);
     
     t.ok(result);
     t.end();

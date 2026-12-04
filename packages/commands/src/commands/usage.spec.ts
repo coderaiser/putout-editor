@@ -2,6 +2,10 @@ import {test} from 'supertape';
 import {commands} from './index.ts';
 import {runHelp} from '../index.ts';
 
+const isNotStartsWithSlash = (line) => !line.startsWith('/');
+const isHelpText = (line) => line.startsWith('/help ');
+const isSourceLine = (line) => line.startsWith('/source');
+
 /**
  * The `help` rows as text. Narrow, do not cast: `CommandResult` has an `ast`
  * arm with no `data`, and `Command.run` can return a promise.
@@ -37,7 +41,7 @@ test('index: every command declares the input it takes', (t) => {
 test('index: help prints the usage beside the name', (t) => {
     const result = helpText()
         .split('\n')
-        .find((line) => line.startsWith('/source'));
+        .find(isSourceLine);
     
     const expected = '/source [source]';
     
@@ -48,7 +52,7 @@ test('index: help prints the usage beside the name', (t) => {
 test('index: help prints a command that takes nothing as the name alone', (t) => {
     const row = helpText()
         .split('\n')
-        .find((line) => line.startsWith('/help '));
+        .find(isHelpText);
     
     // `/help []` and the gap after it: the brackets say "takes nothing" rather
     // than being absent, so a row is never ambiguous about a forgotten usage.
@@ -62,7 +66,7 @@ test('index: help prints a command that takes nothing as the name alone', (t) =>
 test('index: help names every command with a slash', (t) => {
     const slashes = helpText()
         .split('\n')
-        .filter((line) => !line.startsWith('/'));
+        .filter(isNotStartsWithSlash);
     
     const expected: string[] = [];
     

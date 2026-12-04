@@ -8,6 +8,8 @@ import {layoutOf, type Layout} from './treeModel.ts';
 import LearnRow from './LearnRow.tsx';
 import AstSearch from './AstSearch.tsx';
 
+const isIdEqualToSelected = (state) => ({id}) => id === state.selected;
+
 export interface LearnTreeProps {
     nodes: FlatLearnNode[];
     
@@ -64,7 +66,7 @@ export default function LearnTree({nodes, onOpen, mobile}: LearnTreeProps) {
     } = state.visible;
     
     const layout = layoutOf(nodes);
-    const selected = nodes.find(({id}) => id === state.selected) || null;
+    const selected = nodes.find(isIdEqualToSelected(state)) || null;
     const hidden = nodes.length - rows.length;
     
     return (

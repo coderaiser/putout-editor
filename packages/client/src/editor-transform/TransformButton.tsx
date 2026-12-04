@@ -8,6 +8,20 @@ import {
 } from '#parser';
 import {useToolbarMenu} from '../store/ToolbarMenuContext.tsx';
 
+const transformItemToListItem = (showTransformer, transformer, onClick) => (transformerItem) => (
+    <li
+        key={transformerItem.id}
+        className={cx({
+            selected: showTransformer && transformer === transformerItem,
+        })}
+        onClick={onClick}
+    >
+        <button value={transformerItem.id} type="button">
+            {transformerItem.displayName}
+        </button>
+    </li>
+);
+
 interface TransformButtonProps {
     id?: string;
     category: ParserCategory;
@@ -80,18 +94,10 @@ export default function TransformButton({id, category, transformer, showTransfor
             </button>
             {open && category.transformers!.length > 0 && (
                 <ul>
-                    {category.transformers!.map((transformerItem) => (
-                        <li
-                            key={transformerItem.id}
-                            className={cx({
-                                selected: showTransformer && transformer === transformerItem,
-                            })}
-                            onClick={onClick}
-                        >
-                            <button value={transformerItem.id} type="button">
-                                {transformerItem.displayName}
-                            </button>
-                        </li>
+                    {category.transformers!.map(transformItemToListItem(
+                        showTransformer,
+                        transformer,
+                        onClick,
                     ))}
                 </ul>
             )}

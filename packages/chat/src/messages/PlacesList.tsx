@@ -1,5 +1,16 @@
 import type {Place} from '@putout/editor-commands';
 
+const extractId = (place, index) => (
+    <li className="places-list__item" key={`${positionOf(place)}-${index}`}>
+        <code className="places-list__position">
+            {positionOf(place)}
+        </code>
+        <span className="places-list__message">
+            {describe(place)}
+        </span>
+    </li>
+);
+
 export interface PlacesListProps {
     data: Place[];
 }
@@ -31,35 +42,7 @@ export default function PlacesList({data}: PlacesListProps) {
             className="places-list"
             data-testid="places-list"
         >
-            {data.map((place, index) => (
-                <li
-                    className="places-list__item" // The place carries no id of its own, and the list is a
-                    // report of positions: the index is the identity here.
-                    // The place carries no id of its own, and the list is a
-                    // report of positions: the index is the identity here.
-                    // The place carries no id of its own, and the list is a
-                    // report of positions: the index is the identity here.
-                    // The place carries no id of its own, and the list is a
-                    // report of positions: the index is the identity here.
-                    // The place carries no id of its own, and the list is a
-                    // report of positions: the index is the identity here.
-                    // The place carries no id of its own, and the list is a
-                    // report of positions: the index is the identity here.
-                    // The place carries no id of its own, and the list is a
-                    // report of positions: the index is the identity here.
-                    // The place carries no id of its own, and the list is a
-                    // report of positions: the index is the identity here.
-                    
-                    key={`${positionOf(place)}-${index}`}
-                >
-                    <code className="places-list__position">
-                        {positionOf(place)}
-                    </code>
-                    <span className="places-list__message">
-                        {describe(place)}
-                    </span>
-                </li>
-            ))}
+            {data.map(extractId)}
         </ol>
     );
 }

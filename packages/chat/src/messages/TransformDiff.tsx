@@ -1,5 +1,15 @@
 import {highlight} from '../highlight.ts';
 
+const transformLineHtml = (html, index) => (
+    <code
+        className="transform-diff__line"
+        key={index}
+        dangerouslySetInnerHTML={{
+            __html: html,
+        }}
+    />
+);
+
 export interface TransformDiffProps {
     before: string;
     after: string;
@@ -36,15 +46,7 @@ export default function TransformDiff({before, after}: TransformDiffProps) {
                 <pre
                     className="transform-diff__code transform-diff__code--before tok-scope"
                 >
-                    {highlightedLines(before).map((html, index) => (
-                        <code
-                            className="transform-diff__line"
-                            key={index}
-                            dangerouslySetInnerHTML={{
-                                __html: html,
-                            }}
-                        />
-                    ))}
+                    {highlightedLines(before).map(transformLineHtml)}
                 </pre>
             </div>
             <div className="transform-diff__side">
@@ -54,15 +56,7 @@ export default function TransformDiff({before, after}: TransformDiffProps) {
                 <pre
                     className="transform-diff__code transform-diff__code--after tok-scope"
                 >
-                    {highlightedLines(after).map((html, index) => (
-                        <code
-                            className="transform-diff__line"
-                            key={index}
-                            dangerouslySetInnerHTML={{
-                                __html: html,
-                            }}
-                        />
-                    ))}
+                    {highlightedLines(after).map(transformLineHtml)}
                 </pre>
             </div>
         </div>

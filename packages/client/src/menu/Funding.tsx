@@ -2,6 +2,17 @@ import {useEffect, useRef} from 'react';
 import {TbHeart} from 'react-icons/tb';
 import {useToolbarMenu} from '../store/ToolbarMenuContext.tsx';
 
+const writeCheckPath = (close) => (funding) => (
+    <li key={funding}>
+        <button
+            onClick={() => {
+                globalThis.open(`https://${funding}.com/coderaiser`, '_blank');
+                close();
+            }}
+        >{funding}.com/coderaiser</button>
+    </li>
+);
+
 const MENU_ID = 'funding';
 
 const fundings = [
@@ -47,18 +58,7 @@ export default function Funding() {
             </button>
             {open && (
                 <ul>
-                    {fundings.map((funding) => (
-                        <li
-                            key={funding}
-                        >
-                            <button
-                                onClick={() => {
-                                    globalThis.open(`https://${funding}.com/coderaiser`, '_blank');
-                                    close();
-                                }}
-                            >{funding}.com/coderaiser</button>
-                        </li>
-                    ))}
+                    {fundings.map(writeCheckPath(close))}
                 </ul>
             )}
         </div>

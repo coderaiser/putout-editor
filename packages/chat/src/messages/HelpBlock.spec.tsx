@@ -4,6 +4,8 @@ import {commands} from '@putout/editor-commands';
 import {textsOf} from '../../test/dom.ts';
 import HelpBlock from './HelpBlock.tsx';
 
+const isNotStartsWithSlash = (name) => !name.startsWith('/');
+
 test('HelpBlock: renders a row per command', (t) => {
     render(
         <HelpBlock/>,
@@ -118,7 +120,7 @@ test('HelpBlock: every row starts with a slash', (t) => {
     );
     
     const names = textsOf('.help-block__name');
-    const result = names.filter((name) => !name.startsWith('/'));
+    const result = names.filter(isNotStartsWithSlash);
     const expected: string[] = [];
     
     cleanup();

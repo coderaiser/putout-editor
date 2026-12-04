@@ -14,6 +14,8 @@ import {makeStore} from '#test/store';
 import type {RootState} from '#store/types';
 import LearnBlock from './LearnBlock.tsx';
 
+const filterToNulls = ({result}) => result && result.type || null;
+
 /**
  * A real tree rather than a fixture, because the flattening happens *inside*
  * this component — a hand-written `LearnNode[]` would agree with `flattenLearn`
@@ -58,7 +60,7 @@ const results = (store: Store<RootState>): (string | null)[] => store
     .getState()
     .chat
     .messages
-    .map(({result}) => result && result.type || null);
+    .map(filterToNulls);
 
 const rows = () => [
     ...document.querySelectorAll('[data-testid="learn-row"]'),

@@ -3,6 +3,13 @@ import {curriculum, findLearnNode} from '@putout/editor-commands/learn/curriculu
 import {errorText, text} from '@putout/editor-commands/content';
 import type {LearnNode} from '@putout/editor-commands';
 
+const extractChildId = ({id: childId}) => childId;
+const transformChild = ({id: childId, label, summary}) => ({
+    id: childId,
+    label,
+    summary,
+});
+
 /**
  * Three tools over one tree, with one id contract. The schemas come first:
  * a handler that names its own tool object in `z.input<...>` is a TypeScript
@@ -73,12 +80,8 @@ export const learnNode = {
         
         return text(JSON.stringify({
             ...node,
-            children: children.map(({id: childId, label, summary}) => ({
-                id: childId,
-                label,
-                summary,
-            })),
-            child_ids: children.map(({id: childId}) => childId),
+            children: children.map(transformChild),
+            child_ids: children.map(extractChildId),
         }, null, 2));
     },
 };

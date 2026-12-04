@@ -9,6 +9,8 @@ import {
     createSwcLoader,
 } from '../lib/shared.js';
 
+const isRegExpTest = (regexp) => regexp.test('stylelint');
+
 class Plugin {
     args: unknown[];
     constructor(...args: unknown[]) {
@@ -23,7 +25,7 @@ const rspack = {
 };
 
 test('builder: shared: NODE_ONLY: has stylelint', (t) => {
-    const result = NODE_ONLY.some((regexp) => regexp.test('stylelint'));
+    const result = NODE_ONLY.some(isRegExpTest);
     
     t.ok(result);
     t.end();

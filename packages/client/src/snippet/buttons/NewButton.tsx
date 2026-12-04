@@ -7,6 +7,26 @@ import {
 } from '../templates/index.ts';
 import {useToolbarMenu} from '../../store/ToolbarMenuContext.tsx';
 
+const transformLabel = (saving, forking, onNew, close) => (label) => (
+    <li key={label} role="none">
+        <button
+            type="button"
+            role="menuitem"
+            disabled={saving || forking}
+            onClick={(event) => {
+                event.stopPropagation();
+                
+                if (onNew)
+                    onNew(templates[label], fixtures[label]);
+                
+                close();
+            }}
+        >
+            {label}
+        </button>
+    </li>
+);
+
 const MENU_ID = 'new';
 const PARENT_ID = 'snippet';
 
@@ -74,25 +94,7 @@ export default function NewButton({saving, forking, onNew}: Props) {
                     data-testid="new-submenu"
                     onClick={close}
                 >
-                    {categories.map((label) => (
-                        <li key={label} role="none">
-                            <button
-                                type="button"
-                                role="menuitem"
-                                disabled={saving || forking}
-                                onClick={(event) => {
-                                    event.stopPropagation();
-                                    
-                                    if (onNew)
-                                        onNew(templates[label], fixtures[label]);
-                                    
-                                    close();
-                                }}
-                            >
-                                {label}
-                            </button>
-                        </li>
-                    ))}
+                    {categories.map(transformLabel(saving, forking, onNew, close))}
                 </ul>
             )}
         </div>

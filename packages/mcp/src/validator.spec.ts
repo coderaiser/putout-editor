@@ -6,6 +6,11 @@ import {
     schema,
 } from './validator.ts';
 
+const isContentNotOk = (plugin) => handler({
+    plugin,
+}).content[0].text !== 'ok';
+
+const isTextNotInShape = (answer) => (shape) => !answer.text.includes(shape);
 const validPlugin = 'export const report = () => "use const";\nexport const replace = () => ({ "var __x = __y": "const __x = __y" });';
 
 test('local validate: name is validate', (t) => {
@@ -107,7 +112,7 @@ test('local validate: names what is missing', (t) => {
     
     const [answer] = content;
     
-    const missing = shapes.filter((shape) => !answer.text.includes(shape));
+    const missing = shapes.filter(isTextNotInShape(answer));
     
     const expected: string[] = [];
     
@@ -154,9 +159,7 @@ test('local validate: every shape the loader accepts is still ok', (t) => {
         'export const declare = () => {};',
     ];
     
-    const wrong = shapes.filter((plugin) => handler({
-        plugin,
-    }).content[0].text !== 'ok');
+    const wrong = shapes.filter(isContentNotOk);
     
     const expected: string[] = [];
     

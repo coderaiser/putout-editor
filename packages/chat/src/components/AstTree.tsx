@@ -10,6 +10,12 @@ import AstSearch from './AstSearch.tsx';
 import AstCodePreview from './AstCodePreview.tsx';
 import AstStatus from './AstStatus.tsx';
 
+const transformNode = (layout, state, dimmed, matched) => (node) => (
+    <AstRow {...layout.get(node.id) as Layout} collapsed={state.collapsed.has(node.id)} dimmed={dimmed.has(node.id)} key={node.id} matched={matched.has(node.id)} node={node} onSelect={state.select} onToggle={state.toggle} selected={state.selected === node.id}/>
+);
+
+const isIdEqualToSelected = (state) => ({id}) => id === state.selected;
+
 export interface AstTreeProps {
     nodes: FlatNode[];
     source: string;
@@ -47,7 +53,7 @@ export default function AstTree({nodes, source, mobile}: AstTreeProps) {
     
     const layout = layoutOf(nodes);
     
-    const selected = nodes.find(({id}) => id === state.selected) || null;
+    const selected = nodes.find(isIdEqualToSelected(state)) || null;
     
     return (
         <div
@@ -73,19 +79,7 @@ export default function AstTree({nodes, source, mobile}: AstTreeProps) {
                             {'No AST. Run ast first.'}
                         </div>
                     )}
-                    {rows.map((node) => (
-                        <AstRow
-                            {...(layout.get(node.id) as Layout)}
-                            collapsed={state.collapsed.has(node.id)}
-                            dimmed={dimmed.has(node.id)}
-                            key={node.id}
-                            matched={matched.has(node.id)}
-                            node={node}
-                            onSelect={state.select}
-                            onToggle={state.toggle}
-                            selected={state.selected === node.id}
-                        />
-                    ))}
+                    {rows.map(transformNode(layout, state, dimmed, matched))}
                 </div>
                 <AstCodePreview
                     selected={selected}
