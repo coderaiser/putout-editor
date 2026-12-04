@@ -40,6 +40,8 @@
     "try-catch": "^4.0.0"
   },
   "devDependencies": {
+    "@putout/plugin-declare": "^8.6.0",
+    "@putout/plugin-esm": "^10.12.3",
     "@putout/test": "^15.8.2",
     "eslint": "^10.0.0",
     "eslint-plugin-putout": "^31.0.0",

@@ -9,15 +9,15 @@ const countLines = (comments) => {
 
 const getGroups = (path) => {
     const {
-        leadingComments = [],
-        innerComments = [],
-        trailingComments = [],
+        leadingComments,
+        innerComments,
+        trailingComments,
     } = path.node;
     
-    const groups = [leadingComments, innerComments];
+    const groups = [leadingComments || [], innerComments || []];
     
     if (!path.getNextSibling().node)
-        groups.push(trailingComments);
+        groups.push(trailingComments || []);
     
     return groups;
 };
