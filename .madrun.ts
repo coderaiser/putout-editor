@@ -43,6 +43,8 @@ export default {
     'test:dts': () => 'madfork test:dts',
     'prefix:lint': () => run('prelint', '--fix'),
     'fix:lint': async () => `${await run('lint:deps')} && madfork fix:lint`,
+    'lint:ai': () => 'ningen .',
+    'fix:lint:ai': () => run('lint:ai', '--fix'),
     'report': () => 'cd packages/client && c8 report --reporter=lcov',
     'gen:diagrams': () => 'node scripts/gen-diagrams.mjs',
 };

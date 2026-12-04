@@ -24,6 +24,8 @@
     "lint:deps": "madrun lint:deps",
     "test:dts": "madrun test:dts",
     "fix:lint": "madrun fix:lint",
+    "lint:ai": "madrun lint:ai",
+    "fix:lint:ai": "madrun fix:lint:ai",
     "report": "madrun report",
     "gen:diagrams": "madrun gen:diagrams"
   },
@@ -39,6 +41,7 @@
     "madfork": "^1.0.1",
     "madrun": "^13.0.3",
     "msw": "^3.0.2",
+    "ningen": "^1.0.7",
     "oxlint": "^1.35.0",
     "redlint": "^6.0.0",
     "superc8": "^12.0.0",

@@ -37,6 +37,13 @@ jobs:
         run: madrun --init
       - name: Typecheck
         run: redrun test:dts
+      - name: Cache Ningen model
+        uses: actions/cache@v6
+        with:
+          path: ~/.node-llama-cpp/models
+          key: ningen-model-${{ runner.os }}-${{ hashFiles('node_modules/ningen/lib/model/ensure-model.js') }}
+      - name: Lint AI
+        run: redrun fix:lint:ai
       - name: Lint
         run: redrun fix:lint
       - name: Lint Kubernetes
