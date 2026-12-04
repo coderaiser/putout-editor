@@ -318,6 +318,25 @@ test('ElementValue: keeps a non-index child key as its name', (t) => {
     t.end();
 });
 
+test('ElementValue: leaves an index child unnamed', (t) => {
+    const {container} = render(makeElement([1], {
+        open: true,
+        children: [{
+            key: '0',
+            value: 1,
+            computed: false,
+        }],
+    }));
+    
+    const elName = container.querySelector('[data-el-key="0"]');
+    const result = elName && elName.getAttribute('data-el-name');
+    
+    cleanup();
+    
+    t.equal(result, null);
+    t.end();
+});
+
 test('ElementValue: a collapsed array does not render its children', (t) => {
     const {container} = render(makeElement([1, 2, 3], {
         open: false,
