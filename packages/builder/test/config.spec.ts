@@ -18,9 +18,9 @@ import {
     createRules,
 } from '../lib/config.js';
 
-const isDefinePlugin = (plugin) => nameOf(plugin) === 'DefinePlugin';
-const isHtmlWebpackPlugin = (plugin) => nameOf(plugin) === 'HtmlWebpackPlugin';
-const isCssExtractRspackPlugin = (plugin) => nameOf(plugin) === 'CssExtractRspackPlugin';
+const isDefinePlugin = (plugin: object) => nameOf(plugin) === 'DefinePlugin';
+const isHtmlWebpackPlugin = (plugin: object) => nameOf(plugin) === 'HtmlWebpackPlugin';
+const isCssExtractRspackPlugin = (plugin: object) => nameOf(plugin) === 'CssExtractRspackPlugin';
 
 class Plugin {
     args: unknown[];

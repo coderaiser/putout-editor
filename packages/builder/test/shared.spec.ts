@@ -9,7 +9,7 @@ import {
     createSwcLoader,
 } from '../lib/shared.js';
 
-const isRegExpTest = (regexp) => regexp.test('stylelint');
+const isRegExpTest = (regexp: RegExp) => regexp.test('stylelint');
 
 class Plugin {
     args: unknown[];
