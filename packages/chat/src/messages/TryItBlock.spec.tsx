@@ -13,7 +13,7 @@ import {makeStore} from '#test/store';
 import type {RootState} from '#store/types';
 import TryItBlock from './TryItBlock.tsx';
 
-const checkResultType = ({result}) => result && result.type || null;
+const checkResultType = ({result}: {result: {type: string} | null}) => result && result.type || null;
 const EXAMPLE = 'const a = 1;';
 
 const setup = () => {

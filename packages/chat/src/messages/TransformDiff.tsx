@@ -1,6 +1,6 @@
 import {highlight} from '../highlight.ts';
 
-const transformLineHtml = (html, index) => (
+const transformLineHtml = (html: string, index: number) => (
     <code
         className="transform-diff__line"
         key={index}

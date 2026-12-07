@@ -22,8 +22,8 @@ import Input, {
     wantsLineNumbers,
 } from './Input.tsx';
 
-const isInputBox = ({classList}) => classList.contains('input__box');
-const isInputSend = ({classList}) => classList.contains('input__send');
+const isInputBox = ({classList}: Element) => classList.contains('input__box');
+const isInputSend = ({classList}: Element) => classList.contains('input__send');
 const sent: string[] = [];
 const push = sent.push.bind(sent);
 

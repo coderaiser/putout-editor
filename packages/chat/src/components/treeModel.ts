@@ -1,11 +1,11 @@
-const isIdEqualToSelected = (selected) => ({id}) => id === selected;
-const isPidEqualId = (id) => ({pid}) => pid === id;
+const isIdEqualToSelected = (selected: string) => ({id}: {id: string}) => id === selected;
+const isPidEqualId = (id: string) => ({pid}: {pid: string | null}) => pid === id;
 
-const isIdEqualSelected = (selected) => ({id: nodeId}) => nodeId === selected;
-const isGreaterThanBelowDepth = (belowDepth) => ({depth}) => depth > belowDepth;
-const extractId = ({id}) => id;
-const isReachable = (reachable) => ({id}) => reachable.has(id);
-const createIdPidTuple = ({id, pid}) => [id, pid];
+const isIdEqualSelected = (selected: string) => ({id: nodeId}: {id: string}) => nodeId === selected;
+const isGreaterThanBelowDepth = (belowDepth: number) => ({depth}: {depth: number}) => depth > belowDepth;
+const extractId = ({id}: {id: string}) => id;
+const isReachable = (reachable: Set<string>) => ({id}: {id: string}) => reachable.has(id);
+const createIdPidTuple = ({id, pid}: {id: string; pid: string | null}): [string, string | null] => [id, pid];
 
 /**
  * The fields of each tree row. `FlatNode` and `FlatLearnNode` have them, so

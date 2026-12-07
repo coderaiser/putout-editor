@@ -11,7 +11,7 @@ import {
     layoutOf,
 } from './flowLayout.ts';
 
-const extractId = ({x}) => x;
+const extractId = ({x}: {x: number}) => x;
 
 const ifElse: Block[] = [{
     id: 0,

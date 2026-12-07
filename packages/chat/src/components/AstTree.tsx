@@ -10,11 +10,11 @@ import AstSearch from './AstSearch.tsx';
 import AstCodePreview from './AstCodePreview.tsx';
 import AstStatus from './AstStatus.tsx';
 
-const transformNode = (layout, state, dimmed, matched) => (node) => (
+const transformNode = (layout: Map<string, Layout>, state: ReturnType<typeof useTreeState<FlatNode>>, dimmed: Set<string>, matched: Set<string>) => (node: FlatNode) => (
     <AstRow {...layout.get(node.id) as Layout} collapsed={state.collapsed.has(node.id)} dimmed={dimmed.has(node.id)} key={node.id} matched={matched.has(node.id)} node={node} onSelect={state.select} onToggle={state.toggle} selected={state.selected === node.id}/>
 );
 
-const isIdEqualToSelected = (state) => ({id}) => id === state.selected;
+const isIdEqualToSelected = (state: {selected: string | null}) => ({id}: FlatNode) => id === state.selected;
 
 export interface AstTreeProps {
     nodes: FlatNode[];

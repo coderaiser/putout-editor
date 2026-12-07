@@ -12,7 +12,7 @@ import {
 } from '@putout/editor-commands';
 import AstBlock from './AstBlock.tsx';
 
-const isArrowFunctionExpression = ({type}) => type === 'ArrowFunctionExpression';
+const isArrowFunctionExpression = ({type}: {type: string}) => type === 'ArrowFunctionExpression';
 const SOURCE = 'const add = (a, b) => a + b;';
 
 interface Pointer {

@@ -1,6 +1,6 @@
-import {commands} from '@putout/editor-commands';
+import {commands, type Command} from '@putout/editor-commands';
 
-const transformRow = ({name, usage, description}) => (
+const transformRow = ({name, usage, description}: Command) => (
     <div className="help-block__row" key={name}>
         <span className="help-block__name">
             {`/${name} ${usage}`}

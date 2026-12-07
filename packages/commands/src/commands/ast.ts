@@ -9,7 +9,7 @@ import type {
     FlatNode,
 } from '../state.types.ts';
 
-const checkPathToLineAndColumn = ({type, loc}) => `${type} at ${loc.start.line}:${loc.start.column}`;
+const checkPathToLineAndColumn = ({type, loc}: {type: string; loc: {start: {line: number; column: number}}}) => `${type} at ${loc.start.line}:${loc.start.column}`;
 
 const parseOptions: ParserOptions = {
     sourceType: 'module',

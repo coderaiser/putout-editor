@@ -8,7 +8,7 @@ import {layoutOf, type Layout} from './treeModel.ts';
 import LearnRow from './LearnRow.tsx';
 import AstSearch from './AstSearch.tsx';
 
-const isIdEqualToSelected = (state) => ({id}) => id === state.selected;
+const isIdEqualToSelected = (state: {selected: string | null}) => ({id}: FlatLearnNode) => id === state.selected;
 
 export interface LearnTreeProps {
     nodes: FlatLearnNode[];

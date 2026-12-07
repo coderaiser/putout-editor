@@ -9,9 +9,11 @@ import {
     layoutOf,
     NODE_HEIGHT,
     NODE_WIDTH,
+    type FlowEdge,
+    type FlowNode,
 } from './flowLayout.ts';
 
-const writeNodeElement = (node) => (
+const writeNodeElement = (node: FlowNode) => (
     <g key={String(node.id)} data-testid="flow-node" data-terminal={node.terminal || undefined} data-unreachable={node.unreachable || undefined}>
         <rect className="flow-output__node" x={node.x} y={node.y} width={NODE_WIDTH} height={NODE_HEIGHT} rx={4}/>
         <text className="flow-output__label" x={node.x + 10} y={node.y + NODE_HEIGHT / 2 + 4}>
@@ -20,7 +22,7 @@ const writeNodeElement = (node) => (
     </g>
 );
 
-const writeEdgePath = (edge) => (
+const writeEdgePath = (edge: FlowEdge) => (
     <g key={`${edge.from}-${String(edge.to)}-${edge.label}`}>
         <path className="flow-output__edge" d={edge.path} markerEnd="url(#flow-arrow)"/>
         {edge.label && <text className="flow-output__edge-label" x={edge.labelX} y={edge.labelY}>
@@ -29,8 +31,8 @@ const writeEdgePath = (edge) => (
     </g>
 );
 
-const isIncluded = (text) => ({stmts}) => stmts.includes(text.trim());
-const extractId = ({id}) => id;
+const isIncluded = (text: string) => ({stmts}: Block) => stmts.includes(text.trim());
+const extractId = ({id}: Block) => id;
 
 export interface FlowBlockProps {
     blocks: Block[];

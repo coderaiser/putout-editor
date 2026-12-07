@@ -12,7 +12,7 @@ import {prefixOf, SIGIL} from './sigil.ts';
 import {useIsMobile} from './hooks/useIsMobile.ts';
 import {composerKey, type ComposerAction} from './composerKeys.ts';
 
-const transformOption = (picked, complete) => (option, index) => (
+const transformOption = (picked: number, complete: (option: string) => void) => (option: string, index: number) => (
     <div
         className={[
             'autocomplete__row',

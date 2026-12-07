@@ -4,8 +4,8 @@ import pkg from '../package.json' with {
     type: 'json',
 };
 
-const isNotInDeclared = (declared) => (name) => !declared.includes(name);
-const isMatchRegExp = (name) => (regExp) => regExp.test(name);
+const isNotInDeclared = (declared: string[]) => (name: string) => !declared.includes(name);
+const isMatchRegExp = (name: string) => (regExp: RegExp) => regExp.test(name);
 
 type Plugin = {
     name: string;

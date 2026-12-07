@@ -4,7 +4,7 @@ import {commands} from '@putout/editor-commands';
 import {textsOf} from '../../test/dom.ts';
 import HelpBlock from './HelpBlock.tsx';
 
-const isNotStartsWithSlash = (name) => !name.startsWith('/');
+const isNotStartsWithSlash = (name: string) => !name.startsWith('/');
 
 test('HelpBlock: renders a row per command', (t) => {
     render(

@@ -1,7 +1,7 @@
 import {parse, type Block} from './parser.ts';
 import {print} from './printer.ts';
 
-const isUnreachable = ({unreachable}) => Boolean(unreachable);
+const isUnreachable = ({unreachable}: Block) => Boolean(unreachable);
 
 /**
  * Source in, blocks out. `buildCFG` parses the printed text, so the printer

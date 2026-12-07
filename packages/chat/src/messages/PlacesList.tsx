@@ -1,6 +1,6 @@
 import type {Place} from '@putout/editor-commands';
 
-const extractId = (place, index) => (
+const extractId = (place: Place, index: number) => (
     <li className="places-list__item" key={`${positionOf(place)}-${index}`}>
         <code className="places-list__position">
             {positionOf(place)}

@@ -14,7 +14,7 @@ import {makeStore} from '#test/store';
 import type {RootState} from '#store/types';
 import LearnBlock from './LearnBlock.tsx';
 
-const filterToNulls = ({result}) => result && result.type || null;
+const filterToNulls = ({result}: {result: {type: string} | null}) => result && result.type || null;
 
 /**
  * A real tree rather than a fixture, because the flattening happens *inside*

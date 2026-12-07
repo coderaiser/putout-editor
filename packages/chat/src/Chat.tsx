@@ -3,8 +3,9 @@ import {useChat} from './hooks/useChat.ts';
 import Input from './Input.tsx';
 import MessageRow from './Message.tsx';
 import SourceBlock from './messages/SourceBlock.tsx';
+import type {Message} from './store/state.ts';
 
-const transformMessage = (message) => (
+const transformMessage = (message: Message) => (
     <div className="chat__message" key={message.id}>
         <div className="message message--user">
             {getSourceHeader(message.text) === '/source' && getSourceBody(message.text)

@@ -19,7 +19,7 @@ import {
  */
 import type {Message} from './state.ts';
 
-const extractId = ({id}) => id;
+const extractId = ({id}: Message) => id;
 
 export const learnOpen = createAsyncThunk('chat/learnOpen', async (node: FlatLearnNode) => node);
 

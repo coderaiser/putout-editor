@@ -1,7 +1,7 @@
 import {test} from 'supertape';
 import {escHtml, highlight} from './highlight.ts';
 
-const isResultIncludesSpan = (result) => (span) => result.includes(span);
+const isResultIncludesSpan = (result: string) => (span: string) => result.includes(span);
 
 test('highlight: escHtml escapes &', (t) => {
     const result = escHtml('a&b');

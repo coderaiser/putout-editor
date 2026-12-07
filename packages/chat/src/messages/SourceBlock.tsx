@@ -1,7 +1,7 @@
 import '../css/highlight.css';
 import {highlight} from '../highlight.ts';
 
-const transformLine = (html, index) => (
+const transformLine = (html: string, index: number) => (
     <div className="source-block__line" key={index}>
         <span className="source-block__gutter">
             {index + 1}

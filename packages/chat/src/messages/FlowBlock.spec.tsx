@@ -8,7 +8,7 @@ import {
 import FlowBlock from './FlowBlock.tsx';
 import {layoutOf} from './flowLayout.ts';
 
-const extractLabel = ({label}) => label;
+const extractLabel = ({label}: {label: string}) => label;
 
 const blocks: Block[] = [{
     id: 0,

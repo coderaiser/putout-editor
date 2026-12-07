@@ -6,7 +6,7 @@ import {
     type TreeState,
 } from './treeModel.ts';
 
-const isIdEqualToSelected = (state) => ({id}) => id === state.selected;
+const isIdEqualToSelected = (state: TreeState) => ({id}: TreeNode) => id === state.selected;
 
 interface MoveAction<T extends TreeNode> {
     kind: 'move';

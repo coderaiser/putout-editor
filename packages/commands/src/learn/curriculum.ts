@@ -1,6 +1,6 @@
 import type {LearnNode} from '../state.types.ts';
 
-const isIdMatch = (id) => ({id: nodeId}) => nodeId === id;
+const isIdMatch = (id: string) => ({id: nodeId}: LearnNode) => nodeId === id;
 
 /**
  * The `/learn` curriculum: putout concepts as a tree. Pure data: no import,

@@ -7,7 +7,7 @@ import {
 import type {FlatNode} from '@putout/editor-commands';
 import AstTree from './AstTree.tsx';
 
-const getDataType = (row) => row.getAttribute('data-type');
+const getDataType = (row: Element) => row.getAttribute('data-type');
 
 const read = (selector: string) => {
     const element = document.querySelector(selector);

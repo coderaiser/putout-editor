@@ -9,7 +9,7 @@ import {
     type TreeNode,
 } from './treeModel.ts';
 
-const isIdEqualSelected = (selected) => ({id}) => id === selected;
+const isIdEqualSelected = (selected: string | null) => ({id}: TreeNode) => id === selected;
 
 /** What a key needs to know. `canOpen` is whether the caller gave `onOpen`. */
 export interface KeyContext<T extends TreeNode> {

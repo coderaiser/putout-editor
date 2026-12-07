@@ -20,7 +20,7 @@ import {
     withAncestors,
 } from './treeModel.ts';
 
-const extractId = ({id}) => id;
+const extractId = ({id}: {id: string}) => id;
 
 /**
  * `ArrowRight` / `ArrowLeft` return a `TreeMove`, not an id: on the selected
