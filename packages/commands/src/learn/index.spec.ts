@@ -1,11 +1,11 @@
 import {test} from 'supertape';
 import {learnCommand, runLearn} from './index.ts';
 import {curriculum, learnNodes} from './curriculum.ts';
-import type {CommandResult} from '../state.types.ts';
+import type {CommandResult, LearnNode} from '../state.types.ts';
 
-const isValidChildren = ({children}) => Boolean(children && children.length);
-const isEmptyIdLabel = ({id, label}) => !id || !label;
-const extractId = ({id}) => id;
+const isValidChildren = ({children}: LearnNode) => Boolean(children && children.length);
+const isEmptyIdLabel = ({id, label}: LearnNode) => !id || !label;
+const extractId = ({id}: LearnNode) => id;
 
 /**
  * `runLearn` is a constant, so what is worth testing is that the *registry

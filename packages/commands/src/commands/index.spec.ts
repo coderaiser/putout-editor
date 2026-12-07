@@ -6,7 +6,7 @@ import {
 } from './index.ts';
 import type {Command} from '../state.types.ts';
 
-const isNotInData = (data) => (name) => !data.includes(`/${name} `);
+const isNotInData = (data: string) => (name: string) => !data.includes(`/${name} `);
 
 test('index: every key equals its own command name', (t) => {
     const expected: string[] = [];

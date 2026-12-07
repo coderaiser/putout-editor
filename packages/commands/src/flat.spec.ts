@@ -3,15 +3,15 @@ import {type ParserOptions, parse} from '@babel/parser';
 import {flattenAst} from './flat.ts';
 import type {FlatNode} from './state.types.ts';
 
-const isProgram = ({type}) => type === 'Program';
-const IsIdentifier = ({type}) => type === 'Identifier';
-const IsStringLiteral = ({type}) => type === 'StringLiteral';
-const isExpressionStatement = ({type}) => type === 'ExpressionStatement';
-const isMemberExpression = ({type}) => type === 'MemberExpression';
-const isCallExpression = ({type}) => type === 'CallExpression';
+const isProgram = ({type}: FlatNode) => type === 'Program';
+const IsIdentifier = ({type}: FlatNode) => type === 'Identifier';
+const IsStringLiteral = ({type}: FlatNode) => type === 'StringLiteral';
+const isExpressionStatement = ({type}: FlatNode) => type === 'ExpressionStatement';
+const isMemberExpression = ({type}: FlatNode) => type === 'MemberExpression';
+const isCallExpression = ({type}: FlatNode) => type === 'CallExpression';
 
-const extractDepth = ({depth}) => depth;
-const extractKey = ({key}) => key;
+const extractDepth = ({depth}: FlatNode) => depth;
+const extractKey = ({key}: FlatNode) => key;
 
 const parseOptions: ParserOptions = {
     sourceType: 'module',

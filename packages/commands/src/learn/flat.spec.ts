@@ -3,10 +3,10 @@ import type {FlatLearnNode, LearnNode} from '../state.types.ts';
 import {flattenLearn} from './flat.ts';
 import {curriculum} from './curriculum.ts';
 
-const isNotDeep = ({depth}) => !depth;
-const isNotNullAndNotInIds = (ids) => ({pid}) => pid !== null && !ids.has(pid);
-const extractId = ({id}) => id;
-const isIdMatch = (id) => (row) => row.id === id;
+const isNotDeep = ({depth}: FlatLearnNode) => !depth;
+const isNotNullAndNotInIds = (ids: Set<string>) => ({pid}: FlatLearnNode) => pid !== null && !ids.has(pid);
+const extractId = ({id}: FlatLearnNode) => id;
+const isIdMatch = (id: string) => (row: FlatLearnNode) => row.id === id;
 
 /**
  *     root              (container)

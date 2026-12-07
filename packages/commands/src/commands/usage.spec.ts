@@ -2,9 +2,9 @@ import {test} from 'supertape';
 import {commands} from './index.ts';
 import {runHelp} from '../index.ts';
 
-const isNotStartsWithSlash = (line) => !line.startsWith('/');
-const isHelpText = (line) => line.startsWith('/help ');
-const isSourceLine = (line) => line.startsWith('/source');
+const isNotStartsWithSlash = (line: string) => !line.startsWith('/');
+const isHelpText = (line: string) => line.startsWith('/help ');
+const isSourceLine = (line: string) => line.startsWith('/source');
 
 /**
  * The `help` rows as text. Narrow, do not cast: `CommandResult` has an `ast`

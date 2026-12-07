@@ -1,7 +1,7 @@
 import {test} from 'supertape';
 import * as api from './index.ts';
 
-const isAstOrUse = (name) => /^(Ast|use)/.test(name);
+const isAstOrUse = (name: string) => /^(Ast|use)/.test(name);
 const isString = (a: unknown): a is string => typeof a === 'string';
 
 test('index: exports the commands, the ast tools and the tree components', (t) => {
