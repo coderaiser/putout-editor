@@ -11,7 +11,7 @@ import {
     type Page,
 } from './test.ts';
 
-const isGreaterThanFourMatchesClosingBrace = (line, idx) => idx > 4 && line.trim() === '}';
+const isGreaterThanFourMatchesClosingBrace = (line: string, idx: number) => idx > 4 && line.trim() === '}';
 const isNotEmpty = (line: string) => line.trim().length > 0;
 
 test('renders the editor application', async ({page}) => {

@@ -4,7 +4,7 @@ import {TbKeyboard} from 'react-icons/tb';
 import type {KeyMap} from '../types.ts';
 import {useToolbarMenu} from '../store/ToolbarMenuContext.tsx';
 
-const mapKeyItemToListItem = (keyMap, onItemClick) => (keyMapItem) => (
+const mapKeyItemToListItem = (keyMap: KeyMap, onItemClick: (keyMap: KeyMap) => void) => (keyMapItem: KeyMap) => (
     <li
         key={keyMapItem}
         className={cx({

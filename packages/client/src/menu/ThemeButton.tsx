@@ -7,7 +7,7 @@ import {TbMoon, TbSun} from 'react-icons/tb';
 import cx from 'classnames';
 import {useToolbarMenu} from '../store/ToolbarMenuContext.tsx';
 
-const mapThemes = (theme, onItemClick) => (t) => (
+const mapThemes = (theme: string, onItemClick: (theme: string) => void) => (t: string) => (
     <li
         key={t}
         className={cx({

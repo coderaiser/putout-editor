@@ -8,7 +8,7 @@ import {
 } from '#parser';
 import {useToolbarMenu} from '../store/ToolbarMenuContext.tsx';
 
-const transformItemToListItem = (showTransformer, transformer, onClick) => (transformerItem) => (
+const transformItemToListItem = (showTransformer: boolean, transformer: TransformerInfo | null, onClick: (event: React.MouseEvent<HTMLLIElement>) => void) => (transformerItem: TransformerInfo) => (
     <li
         key={transformerItem.id}
         className={cx({

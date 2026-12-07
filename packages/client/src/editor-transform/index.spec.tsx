@@ -10,7 +10,7 @@ import {makeStore, type TestStore} from '#test/store';
 import {setFormatError} from '../store/reducers.ts';
 import EditorPlugin from './index.tsx';
 
-const isPutoutEditorTransformBlur = ({type}) => type === 'putoutEditor/transformBlur';
+const isPutoutEditorTransformBlur = ({type}: {type: string}) => type === 'putoutEditor/transformBlur';
 const renderWithStore = (overrides: Parameters<typeof makeStore>[0] = {}) => makeStore(overrides);
 
 function renderTransformer(store: TestStore) {

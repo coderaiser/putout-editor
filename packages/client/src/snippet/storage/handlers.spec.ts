@@ -28,7 +28,7 @@ import {
     type GistResponse,
 } from '../../../test/msw/fixtures/gist.ts';
 
-const isApiV1Url = (url) => url.includes('/api/v1/');
+const isApiV1Url = (url: string) => url.includes('/api/v1/');
 
 test('msw handlers: gist URLs are under /api/v1', (t) => {
     const result = [

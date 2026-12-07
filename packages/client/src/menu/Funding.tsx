@@ -2,7 +2,7 @@ import {useEffect, useRef} from 'react';
 import {TbHeart} from 'react-icons/tb';
 import {useToolbarMenu} from '../store/ToolbarMenuContext.tsx';
 
-const writeCheckPath = (close) => (funding) => (
+const writeCheckPath = (close: () => void) => (funding: string) => (
     <li key={funding}>
         <button
             onClick={() => {

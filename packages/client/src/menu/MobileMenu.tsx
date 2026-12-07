@@ -27,12 +27,13 @@ import {
     categories,
     fixtures,
     templates,
+    type SnippetCategory,
 } from '../snippet/templates/index.ts';
 import {getParserByID, type ParserInfo} from '../parser/parsers/index.ts';
 import * as selectors from '../store/selectors.ts';
 import {logEvent} from '../snippet/logger.ts';
 
-const parseItem = (onParserChange) => (p) => (
+const parseItem = (onParserChange: (id: string) => void) => (p: ParserInfo) => (
     <li key={p.id} role="menuitem">
         <button type="button" onClick={() => onParserChange(p.id)}>
             {p.displayName}
@@ -40,7 +41,7 @@ const parseItem = (onParserChange) => (p) => (
     </li>
 );
 
-const writeCheckPath = (onNew) => (label) => (
+const writeCheckPath = (onNew: (template?: string, fixture?: string) => void) => (label: SnippetCategory) => (
     <li key={label} role="menuitem">
         <button type="button" onClick={() => onNew(templates[label], fixtures[label])}>
             {label}

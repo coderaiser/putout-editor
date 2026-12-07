@@ -1,4 +1,4 @@
-const extractKeyValue = (options) => (key) => (
+const extractKeyValue = (options: Record<string, unknown>) => (key: string) => (
     <option key={key} value={String(options[key])}>{key}</option>
 );
 

@@ -10,26 +10,26 @@ import {makeStore, type TestStore} from '#test/store';
 import {type Revision} from '#store';
 import MobileMenu from './MobileMenu.tsx';
 
-const isNotPanX = (line) => !line.includes('pan-x');
-const isPinchZoomExcluded = (line) => !line.includes('pinch-zoom');
-const isTouchActionPan = (line) => line.includes('touch-action: pan-');
-const isReplacerContains = (b) => b.textContent && b.textContent.includes('Replacer');
-const isResetContained = (a) => a.type && a.type.includes('reset');
-const isJSONButton = (b) => b.textContent && b.textContent.trim() === 'JSON';
+const isNotPanX = (line: string) => !line.includes('pan-x');
+const isPinchZoomExcluded = (line: string) => !line.includes('pinch-zoom');
+const isTouchActionPan = (line: string) => line.includes('touch-action: pan-');
+const isReplacerContains = (b: Element) => b.textContent && b.textContent.includes('Replacer');
+const isResetContained = (a: {type?: string}) => a.type && a.type.includes('reset');
+const isJSONButton = (b: Element) => b.textContent && b.textContent.trim() === 'JSON';
 
-const isTextContainsSave = (b) => b.textContent && b.textContent.includes('Save');
+const isTextContainsSave = (b: Element) => b.textContent && b.textContent.includes('Save');
 
-const isTypeSnippetSave = (a) => a.type === 'snippet/save';
-const isForkFound = (b) => b.textContent && b.textContent.includes('Fork');
+const isTypeSnippetSave = (a: {type?: string}) => a.type === 'snippet/save';
+const isForkFound = (b: Element) => b.textContent && b.textContent.includes('Fork');
 
-const isShareable = (b) => b.textContent && b.textContent.includes('Share');
+const isShareable = (b: Element) => b.textContent && b.textContent.includes('Share');
 
-const isTextContentIncludesSettings = (b) => b.textContent && b.textContent.includes('Settings');
-const isNotSettings = (li) => !(li.textContent && li.textContent.includes('Settings'));
-const isTypeSettings = (a) => a.type && (a.type.includes('settings') || a.type.includes('Settings'));
+const isTextContentIncludesSettings = (b: Element) => b.textContent && b.textContent.includes('Settings');
+const isNotSettings = (li: Element) => !(li.textContent && li.textContent.includes('Settings'));
+const isTypeSettings = (a: {type?: string}) => a.type && (a.type.includes('settings') || a.type.includes('Settings'));
 
-const isSetParserOrParser = (a) => a.type && (a.type.includes('setParser') || a.type.includes('parser'));
-const isShareType = (a) => a.type && (a.type.includes('share') || a.type.includes('Share'));
+const isSetParserOrParser = (a: {type?: string}) => a.type && (a.type.includes('setParser') || a.type.includes('parser'));
+const isShareType = (a: {type?: string}) => a.type && (a.type.includes('share') || a.type.includes('Share'));
 
 const loadCss = (file: string) => {
     if (document.getElementById(`test-css-${file}`))

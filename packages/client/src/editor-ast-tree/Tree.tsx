@@ -4,13 +4,13 @@ import React from 'react';
 import {clearHighlight} from '#store';
 import Element from './tree/Element.tsx';
 import {logEvent} from '../snippet/logger.ts';
-import {treeAdapterFromParseResult} from '../parser/TreeAdapter.ts';
+import {treeAdapterFromParseResult, type TreeAdapterFilter} from '../parser/TreeAdapter.ts';
 import type {
     ElementSettings,
     TreeAdapter,
 } from './tree/types.ts';
 
-const filterToSpan = (settings, updateSettings) => (filter) => (
+const filterToSpan = (settings: ElementSettings, updateSettings: (element: {name: string;checked: boolean;}) => void) => (filter: TreeAdapterFilter) => (
     <span key={filter.key}>
         <label>
             {makeCheckbox(filter.key || '', settings, updateSettings)}

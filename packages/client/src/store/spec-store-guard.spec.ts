@@ -6,7 +6,7 @@ import {
 import {join} from 'node:path';
 import {test} from 'supertape';
 
-const isValidSpecFile = (file) => /\.spec\.[jt]sx?$/.test(file) && !file.includes(SELF);
+const isValidSpecFile = (file: string) => /\.spec\.[jt]sx?$/.test(file) && !file.includes(SELF);
 const NAME = 'configure' + 'Store';
 const SELF = 'spec-store-guard';
 

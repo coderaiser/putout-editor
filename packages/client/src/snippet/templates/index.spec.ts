@@ -3,10 +3,11 @@ import {
     categories,
     fixtures,
     templates,
+    type SnippetCategory,
 } from './index.ts';
 
-const isNotInTemplates = (category) => !templates[category];
-const isNotInFixtures = (category) => !fixtures[category];
+const isNotInTemplates = (category: SnippetCategory) => !templates[category];
+const isNotInFixtures = (category: SnippetCategory) => !fixtures[category];
 
 test('templates: categories has 13 entries', (t) => {
     t.equal(categories.length, 13);

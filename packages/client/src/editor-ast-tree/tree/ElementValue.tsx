@@ -7,7 +7,7 @@ import type {
     ElementClickHandler,
 } from './types.ts';
 
-const isKeyNotLength = ({key}) => key !== 'length';
+const isKeyNotLength = ({key}: TreeAdapterChild) => key !== 'length';
 
 const isFn = (a: unknown): a is Function => typeof a === 'function';
 

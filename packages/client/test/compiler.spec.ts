@@ -3,7 +3,7 @@ import {join} from 'node:path';
 import {test} from 'supertape';
 import {diagnose} from '@putout/editor-builder/diagnose';
 
-const formatToDiagnosis = (name) => (text) => `${name}: ${text}`;
+const formatToDiagnosis = (name: string) => (text: string) => `${name}: ${text}`;
 const src = new URL('../src', import.meta.url).pathname;
 
 const isSource = (name: string) => /\.tsx?$/.test(name) && !name.includes('.spec.');

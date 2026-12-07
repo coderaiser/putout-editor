@@ -9,7 +9,7 @@ import {
     treeAdapterFromParseResult,
 } from './TreeAdapter.ts';
 
-const isKeyPresent = (f) => Boolean(f.key);
+const isKeyPresent = (f: {key?: string}) => Boolean(f.key);
 const isUndefined = (a: unknown): a is undefined => typeof a === 'undefined';
 
 const noop = () => {};

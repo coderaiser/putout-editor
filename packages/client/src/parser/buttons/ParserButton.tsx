@@ -8,7 +8,7 @@ import {
 } from '../parsers/index.ts';
 import {useToolbarMenu} from '../../store/ToolbarMenuContext.tsx';
 
-const renderToItem = (onItemClick) => (parserItem: ParserInfo) => (
+const renderToItem = (onItemClick: (event: React.MouseEvent<HTMLLIElement>) => void) => (parserItem: ParserInfo) => (
     <li key={parserItem.id} onClick={onItemClick} data-id={parserItem.id}>
         <button type="button">
             {parserItem.displayName}

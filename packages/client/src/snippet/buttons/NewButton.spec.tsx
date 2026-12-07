@@ -10,8 +10,8 @@ import NewButton from './NewButton.tsx';
 import SnippetButton from './SnippetButton.tsx';
 import {ToolbarMenuProvider} from '../../store/ToolbarMenuContext.tsx';
 
-const isEnabled = (item) => !item.disabled;
-const isNotDisabled = (item) => item.disabled;
+const isEnabled = (item: HTMLButtonElement) => !item.disabled;
+const isNotDisabled = (item: HTMLButtonElement) => item.disabled;
 
 const noop = () => {};
 

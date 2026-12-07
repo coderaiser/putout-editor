@@ -1,7 +1,7 @@
 import './MobileLayout.css';
 import {useState, type ReactNode} from 'react';
 
-const transformButton = (activeKey, setActiveKey) => ({label, key}) => (
+const transformButton = (activeKey: string, setActiveKey: (key: string) => void) => ({label, key}: {label: string; key: string}) => (
     <button key={key} type="button" role="tab" aria-selected={activeKey === key} className={activeKey === key ? 'active' : ''} onClick={() => setActiveKey(key)}>
         {label}
     </button>

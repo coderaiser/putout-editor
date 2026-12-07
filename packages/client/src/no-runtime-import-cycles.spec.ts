@@ -11,7 +11,7 @@ import {
 } from 'node:path';
 import {test} from 'supertape';
 
-const extractId = (file) => file.slice(ROOT.length + 1);
+const extractId = (file: string) => file.slice(ROOT.length + 1);
 
 // Absolute, so it matches what the specifier resolver below returns. Walking with
 // relative paths and resolving to absolute silently produces a graph whose every

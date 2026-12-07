@@ -9,7 +9,7 @@ import * as babylon from '@babel/parser';
 import babelParser from './babel.ts';
 import {type AstNode} from '../../../types.ts';
 
-const isObjectKeyPlugins = (f) => typeof f === 'object' && 'key' in f && f.key === 'plugins';
+const isObjectKeyPlugins = (f: unknown) => typeof f === 'object' && f !== null && 'key' in f && f.key === 'plugins';
 const isNumber = (a: unknown): a is number => !Number.isNaN(a) && typeof a === 'number';
 
 const code = 'const hello = world(1);';

@@ -9,7 +9,7 @@ import {makeStore, type TestStore} from '#test/store';
 import {type Revision} from '#store';
 import ShareDialog from './ShareDialog.tsx';
 
-const isCheckPath = (input) => (input as HTMLInputElement).value === '#/gist/abc' || (input as HTMLInputElement).value === '#/gist/abc/latest' || (input as HTMLInputElement).value.startsWith('<script');
+const isCheckPath = (input: unknown) => (input as HTMLInputElement).value === '#/gist/abc' || (input as HTMLInputElement).value === '#/gist/abc/latest' || (input as HTMLInputElement).value.startsWith('<script');
 
 const makeSnippet = (): Revision => ({
     canSave: () => true,
