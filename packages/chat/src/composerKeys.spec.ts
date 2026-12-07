@@ -63,7 +63,7 @@ const history = (index: number) => ({
         kind: 'history',
         index,
     },
-    prevent: false,
+    prevent: true,
 });
 
 test('composerKeys: Enter completes a partial name while the list is open', (t) => {

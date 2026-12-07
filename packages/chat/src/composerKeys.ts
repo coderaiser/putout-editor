@@ -98,7 +98,7 @@ const history = (index: number): ComposerResult => ({
         kind: 'history',
         index,
     },
-    prevent: false,
+    prevent: true,
 });
 
 /**
