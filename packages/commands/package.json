@@ -39,7 +39,7 @@
     "@types/react": "^19.2.18",
     "escover": "^6.5.2",
     "eslint": "^10.7.0",
-    "eslint-plugin-putout": "^31.2.0",
+    "eslint-plugin-putout": "^32.0.0",
     "jiti": "^2.7.0",
     "madrun": "^13.0.2",
     "react": "^19.2.1",
