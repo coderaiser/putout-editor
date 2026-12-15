@@ -7,9 +7,13 @@ const plugin = ['check-documented-scripts', checkDocumentedScripts];
 
 const asScript = (name) => `"${name}":"node -e ''"`;
 
-const scripts = (names) => `{"scripts":{${names
-    .map(asScript)
-    .join(',')}}}`;
+const scripts = (names) => {
+    const scriptList = names
+        .map(asScript)
+        .join(',');
+    
+    return `{"scripts":{${scriptList}}}`;
+};
 
 const sourceOf = (...files) => print(parseFilesystem(['/', ...files]));
 

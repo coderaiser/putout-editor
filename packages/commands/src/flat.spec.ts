@@ -3,6 +3,8 @@ import {type ParserOptions, parse} from '@babel/parser';
 import {flattenAst} from './flat.ts';
 import type {FlatNode} from './state.types.ts';
 
+const ExtractType = ({type}) => type;
+
 const isProgram = ({type}: FlatNode) => type === 'Program';
 const IsIdentifier = ({type}: FlatNode) => type === 'Identifier';
 const IsStringLiteral = ({type}: FlatNode) => type === 'StringLiteral';
@@ -54,7 +56,7 @@ test('flat: the first node is Program at depth 0', (t) => {
 });
 
 test('flat: walks body in source order', (t) => {
-    const result = toFile('const a = 1;').map(({type}) => type);
+    const result = toFile('const a = 1;').map(ExtractType);
     const expected = [
         'Program',
         'VariableDeclaration',
@@ -139,7 +141,7 @@ test('flat: a node with no loc is skipped', (t) => {
     
     const expected: string[] = ['Program'];
     
-    t.deepEqual(result.map(({type}) => type), expected);
+    t.deepEqual(result.map(ExtractType), expected);
     t.end();
 });
 
@@ -159,12 +161,12 @@ test('flat: a null child is skipped without breaking its siblings', (t) => {
         'Identifier',
     ];
     
-    t.deepEqual(result.map(({type}) => type), expected);
+    t.deepEqual(result.map(ExtractType), expected);
     t.end();
 });
 
 test('flat: a File wrapper is not shown as a row', (t) => {
-    const result = toFile('const a = 1;').map(({type}) => type);
+    const result = toFile('const a = 1;').map(ExtractType);
     const expected = [
         'Program',
         'VariableDeclaration',
@@ -185,7 +187,7 @@ test('flat: a node with no start or end has no detail', (t) => {
             type: 'MemberExpression',
             loc: span(0, 3),
         },
-    }, 'a.b;').find(({type}) => type === 'MemberExpression');
+    }, 'a.b;').find(isMemberExpression);
     
     const expected = '';
     
@@ -213,7 +215,7 @@ test('flat: a node with no type has no detail', (t) => {
  * with `…`), and far over (cut to the same width).
  */
 test('flat: a detail at the cap is left alone', (t) => {
-    const [node] = toFile(`const a = "${'x'.repeat(30)}";`).filter(({type}) => type === 'StringLiteral');
+    const [node] = toFile(`const a = "${'x'.repeat(30)}";`).filter(IsStringLiteral);
     const result = node.detail.length;
     
     // the quotes count, so 30 characters of source is 32
@@ -244,7 +246,7 @@ test('flat: a detail over the cap is cut and marked', (t) => {
  * 30 x's, two quotes and `…`: 32 columns.
  */
 test('flat: the cap counts the quotes and the ellipsis', (t) => {
-    const [node] = toFile(`const a = "${'x'.repeat(200)}";`).filter(({type}) => type === 'StringLiteral');
+    const [node] = toFile(`const a = "${'x'.repeat(200)}";`).filter(IsStringLiteral);
     const result = node.detail;
     const expected = `"${'x'.repeat(30)}…`;
     

@@ -7,6 +7,8 @@ import {
 } from 'putout';
 import * as checkToken from './check-token/index.js';
 
+const extractMessage = ({message}) => message;
+
 const {
     readFileContent,
     getFilename,
@@ -47,7 +49,7 @@ const missingOf = (content, known) => {
     if (error)
         return [];
     
-    return places.map(({message}) => message);
+    return places.map(extractMessage);
 };
 
 export const report = (_, {message}) => message;

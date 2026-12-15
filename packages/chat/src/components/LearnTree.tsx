@@ -8,7 +8,13 @@ import {layoutOf, type Layout} from './treeModel.ts';
 import LearnRow from './LearnRow.tsx';
 import AstSearch from './AstSearch.tsx';
 
-const isIdEqualToSelected = (state: {selected: string | null}) => ({id}: FlatLearnNode) => id === state.selected;
+const transformNode = (layout, state, dimmed, matched) => (node) => (
+    <LearnRow {...layout.get(node.id) as Layout} collapsed={state.collapsed.has(node.id)} dimmed={dimmed.has(node.id)} key={node.id} matched={matched.has(node.id)} node={node} onSelect={state.select} onToggle={state.toggle} selected={state.selected === node.id}/>
+);
+
+const isIdEqualToSelected = (state: {
+    selected: string | null;
+}) => ({id}: FlatLearnNode) => id === state.selected;
 
 export interface LearnTreeProps {
     nodes: FlatLearnNode[];
@@ -84,19 +90,7 @@ export default function LearnTree({nodes, onOpen, mobile}: LearnTreeProps) {
                 shown={rows.length}
             />
             <div className="ast__tree">
-                {rows.map((node) => (
-                    <LearnRow
-                        {...(layout.get(node.id) as Layout)}
-                        collapsed={state.collapsed.has(node.id)}
-                        dimmed={dimmed.has(node.id)}
-                        key={node.id}
-                        matched={matched.has(node.id)}
-                        node={node}
-                        onSelect={state.select}
-                        onToggle={state.toggle}
-                        selected={state.selected === node.id}
-                    />
-                ))}
+                {rows.map(transformNode(layout, state, dimmed, matched))}
             </div>
             <div
                 className="ast-status"

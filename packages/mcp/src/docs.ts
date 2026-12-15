@@ -2,8 +2,7 @@ import {z} from 'zod';
 
 export const name = 'docs';
 
-export const description =
-    'Reference for writing a putout plugin. No section: a map of the tools and the workflow. ' +
+export const description = 'Reference for writing a putout plugin. No section: a map of the tools and the workflow. ' +
     'Sections: "style" (house conventions), "template" (pattern grammar: __a, __args, __object), ' +
     '"errors" (what a failed call returns).';
 

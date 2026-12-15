@@ -22,12 +22,7 @@ export function getDataFromURI() {
 
 export function updateURI(data: Record<string, unknown>) {
     const currentParams = getDataFromURI();
-    const {
-        id,
-        rev,
-        ...params
-    } = Object.assign(currentParams,
-        data);
+    const {id, rev, ...params} = Object.assign(currentParams, data);
     
     let hash = '';
     

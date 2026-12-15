@@ -1,12 +1,12 @@
 import {TbFilePlus, TbChevronDown} from 'react-icons/tb';
 import {useEffect, useRef} from 'react';
+import {useToolbarMenu} from '../../store/ToolbarMenuContext.tsx';
 import {
     categories,
     fixtures,
     templates,
     type SnippetCategory,
 } from '../templates/index.ts';
-import {useToolbarMenu} from '../../store/ToolbarMenuContext.tsx';
 
 const transformLabel = (saving: boolean | undefined, forking: boolean | undefined, onNew: ((template?: string, fixture?: string) => void) | undefined, close: () => void) => (label: SnippetCategory) => (
     <li key={label} role="none">

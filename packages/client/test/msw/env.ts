@@ -3,7 +3,6 @@
  * base URL. Import this module before any `src/**` module: `api()` reads
  * `API_HOST` once on load.
  */
-
 const isString = (a: unknown): a is string => typeof a === 'string';
 
 export const API_HOST = 'http://localhost';

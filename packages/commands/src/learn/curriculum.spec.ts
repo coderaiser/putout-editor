@@ -9,8 +9,9 @@ import {
 const not = <A extends unknown[]>(fn: (...a: A) => boolean) => (...a: A) => !fn(...a);
 
 const isAstOrAstStart = (id: string) => id === 'ast' || id.startsWith('ast/');
-const extractId = ({id}: {id: string}) => id;
-const extractLength = ({id}: {id: string}) => id.split('/').length;
+const extractId = ({id}: {id: string;}) => id;
+
+const extractLength = ({id}: {id: string;}) => id.split('/').length;
 
 /**
  * Structural checks: each leaf has a body and an example, ids are unique,

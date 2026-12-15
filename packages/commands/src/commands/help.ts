@@ -1,5 +1,6 @@
 import type {CommandResult} from '../state.types.ts';
 
+const calculateLength = ({name, usage}) => `/${name} ${usage}`.length;
 const formatToHelpRow = (list: HelpRow[]) => ({name, usage, description}: HelpRow) => `${`/${name} ${usage}`.padEnd(widthOf(list))}${description}`;
 
 /** The column the description starts in, so the list reads as two columns. */
@@ -27,4 +28,4 @@ export const runHelp = (list: HelpRow[]): CommandResult => ({
 });
 
 /** The widest `name + usage`, so every description starts in the same column. */
-const widthOf = (list: HelpRow[]): number => Math.max(...list.map(({name, usage}) => `/${name} ${usage}`.length)) + GAP;
+const widthOf = (list: HelpRow[]): number => Math.max(...list.map(calculateLength)) + GAP;

@@ -244,7 +244,7 @@ test('flattenLearn: every row of the curriculum resolves its pid', (t) => {
     
     const result = flat
         .filter(isNotNullAndNotInIds(ids))
-        .map(({id}) => id);
+        .map(extractId);
     
     const expected: string[] = [];
     

@@ -104,6 +104,7 @@ export const categories = [jsCategory];
 export const getCategoryByID = (id: string): ParserCategory | undefined => categoryByID[id];
 export const getParserByID = (id: string): ParserInfo | undefined => parserByID[id];
 export const getTransformerByID = (id: string): TransformerInfo | undefined => transformerByID[id];
+
 export function getDefaultParser(category: ParserCategory = jsCategory): ParserInfo {
     const [first] = category.parsers.filter(isShowInMenu);
     return first!;

@@ -1,3 +1,7 @@
+const convertOption = (o) => (
+    <option key={String(o)} value={String(o)}>{String(o)}</option>
+);
+
 const extractKeyValue = (options: Record<string, unknown>) => (key: string) => (
     <option key={key} value={String(options[key])}>{key}</option>
 );
@@ -128,9 +132,7 @@ export default function SettingsRenderer(props: SettingsRendererProps) {
                                         value={values[fieldName] as string}
                                     >
                                         {Array.isArray(options)
-                                            ? options.map((o) => (
-                                                <option key={String(o)} value={String(o)}>{String(o)}</option>
-                                            ))
+                                            ? options.map(convertOption)
                                             : Object
                                                 .keys(options)
                                                 .map(extractKeyValue(options))}

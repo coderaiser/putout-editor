@@ -7,6 +7,12 @@ import type {
     ElementClickHandler,
 } from './types.ts';
 
+const transformElement = (createSubElement) => ({key, value: childValue, computed}) => createSubElement(
+    key,
+    childValue,
+    Number.isInteger(Number(key)) ? undefined : key,
+    computed,
+);
 const isKeyNotLength = ({key}: TreeAdapterChild) => key !== 'length';
 
 const isFn = (a: unknown): a is Function => typeof a === 'function';
@@ -68,12 +74,7 @@ export default function ElementValue({value, open, error, nodeName, showAsSelect
                 suffix = ']';
                 const elements = children
                     .filter(isKeyNotLength)
-                    .map(({key, value: childValue, computed}) => createSubElement(
-                        key,
-                        childValue,
-                        Number.isInteger(Number(key)) ? undefined : key,
-                        computed,
-                    ));
+                    .map(transformElement(createSubElement));
                 
                 content = <ul className="value-body">{elements}</ul>;
             } else {

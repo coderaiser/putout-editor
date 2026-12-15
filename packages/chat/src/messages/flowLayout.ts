@@ -1,6 +1,9 @@
 import type {Block, Succ} from '@putout/flow';
 
-const createIdRowTuple = ({id}: Block, row: number): [number, number] => [id, row];
+const createIdRowTuple = ({id}: Block, row: number): [
+    number,
+    number,
+] => [id, row];
 
 export const PAD = 12;
 export const NODE_WIDTH = 160;

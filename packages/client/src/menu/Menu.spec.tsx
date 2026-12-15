@@ -9,9 +9,11 @@ import {makeStore, type TestStore} from '#test/store';
 import {type Revision} from '#store';
 import Menu from './Menu.tsx';
 
-const isPutoutEditorOpenShareDialog = ({type}: {type: string}) => type === 'putoutEditor/openShareDialog';
-const isShareButton = (button: Element) => button.textContent?.includes('Share');
-const isTypeSnippetSave = ({type}: {type: string}) => type === 'snippet/save';
+const isPutoutEditorOpenShareDialog = ({type}: {type: string;}) => type === 'putoutEditor/openShareDialog';
+
+const isShareButton = (button: Element) => button.textContent && button.textContent.includes('Share');
+
+const isTypeSnippetSave = ({type}: {type: string;}) => type === 'snippet/save';
 
 const isTextContentEqualToVim = (item: Element) => item.textContent === 'vim';
 

@@ -8,6 +8,7 @@ import type {RootState} from '#store/types';
 import {initialState, INITIAL_SOURCE} from '#store';
 import {useChat} from './useChat.ts';
 
+const extractText = ({text}) => text;
 type ChatStore = Store<RootState>;
 
 const wrap = (store: Store) => ({children}: {children: ReactNode;}) => (
@@ -53,7 +54,7 @@ const texts = (store: ChatStore): string[] => store
     .getState()
     .chat
     .messages
-    .map(({text}) => text);
+    .map(extractText);
 
 const sent = (store: ChatStore): string[] => texts(store).slice(initialState.messages.length);
 

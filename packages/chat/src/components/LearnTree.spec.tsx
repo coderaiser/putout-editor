@@ -12,6 +12,8 @@ import {
 } from '@putout/editor-commands';
 import LearnTree from './LearnTree.tsx';
 
+const transformTextContentAlt = (row) => row.textContent;
+
 /**
  * Rows from `flattenLearn` over a real tree: a change there breaks this.
  *     root
@@ -126,7 +128,7 @@ test('LearnTree: expanding a section shows its children', (t) => {
     press('ArrowDown');
     press('ArrowRight');
     
-    const result = rows().map((row) => row.textContent);
+    const result = rows().map(transformTextContentAlt);
     const expected = [
         '▾rootthe top',
         '├─ ▸brancha branch',
@@ -251,7 +253,7 @@ test('LearnTree: filters by summary as well as by label', (t) => {
         });
     });
     
-    const result = rows().map((row) => row.textContent);
+    const result = rows().map(transformTextContentAlt);
     
     const expected = [
         '▾rootthe top',
