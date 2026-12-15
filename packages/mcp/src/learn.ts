@@ -3,8 +3,8 @@ import {curriculum, findLearnNode} from '@putout/editor-commands/learn/curriculu
 import {errorText, text} from '@putout/editor-commands/content';
 import type {LearnNode} from '@putout/editor-commands';
 
-const extractChildId = ({id: childId}) => childId;
-const transformChild = ({id: childId, label, summary}) => ({
+const extractChildId = ({id: childId}: LearnNode) => childId;
+const transformChild = ({id: childId, label, summary}: LearnNode) => ({
     id: childId,
     label,
     summary,

@@ -9,7 +9,7 @@ import {
     setFetcher,
 } from './snippet.ts';
 
-const transformToKeyContent = ([key, content]) => [
+const transformToKeyContent = ([key, content]: [string, string]) => [
     key, {
         content,
     },

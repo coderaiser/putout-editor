@@ -1,8 +1,8 @@
 import {test, stub} from 'supertape';
 import {InfoService} from './info.service.ts';
 
-const isQueryStep = (step) => step.includes('query');
-const isFindPlaces = (step) => step.includes('find_places');
+const isQueryStep = (step: string) => step.includes('query');
+const isFindPlaces = (step: string) => step.includes('find_places');
 
 function makeInfoService() {
     const parseService = {

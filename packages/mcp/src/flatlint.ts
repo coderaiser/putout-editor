@@ -3,7 +3,7 @@ import {tryCatch} from 'try-catch';
 import {montag} from 'montag';
 import {parse, type types} from 'putout';
 
-const extractId = ([, name]) => name;
+const extractId = ([, name]: RegExpExecArray) => name;
 
 export const name = 'flatlint_rule';
 

@@ -5,7 +5,7 @@ import {
     learnTree,
 } from './learn.ts';
 
-const isStringAndLongDescription = (description) => isString(description) && description.length > 40;
+const isStringAndLongDescription = (description: unknown) => isString(description) && description.length > 40;
 
 /**
  * Three tools over the same tree, so the specs overlap where the contract does:

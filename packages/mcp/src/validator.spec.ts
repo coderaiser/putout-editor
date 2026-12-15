@@ -6,11 +6,11 @@ import {
     schema,
 } from './validator.ts';
 
-const isContentNotOk = (plugin) => handler({
+const isContentNotOk = (plugin: string) => handler({
     plugin,
 }).content[0].text !== 'ok';
 
-const isTextNotInShape = (answer) => (shape) => !answer.text.includes(shape);
+const isTextNotInShape = (answer: {text: string}) => (shape: string) => !answer.text.includes(shape);
 const validPlugin = 'export const report = () => "use const";\nexport const replace = () => ({ "var __x = __y": "const __x = __y" });';
 
 test('local validate: name is validate', (t) => {

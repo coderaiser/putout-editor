@@ -5,7 +5,7 @@ import {
 } from '../lib/index.ts';
 import type {Block} from '../lib/parser.ts';
 
-const extractId = ({id}) => id;
+const extractId = ({id}: Block) => id;
 
 const block = (over: Partial<Block> = {}): Block => ({
     id: 0,

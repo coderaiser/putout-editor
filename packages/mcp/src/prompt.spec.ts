@@ -1,7 +1,7 @@
 import {test} from 'supertape';
 import * as prompt from './prompt.ts';
 
-const isValidAtIndex = (order) => (at, index) => at > -1 && (!index || at > order[index - 1]);
+const isValidAtIndex = (order: number[]) => (at: number, index: number) => at > -1 && (!index || at > order[index - 1]);
 
 const textOf = (goal: string) => prompt.handler({
     goal,
