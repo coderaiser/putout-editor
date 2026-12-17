@@ -1,4 +1,4 @@
-const convertOption = (o) => (
+const convertOption = (o: unknown) => (
     <option key={String(o)} value={String(o)}>{String(o)}</option>
 );
 

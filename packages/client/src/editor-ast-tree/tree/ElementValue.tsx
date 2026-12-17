@@ -7,7 +7,7 @@ import type {
     ElementClickHandler,
 } from './types.ts';
 
-const transformElement = (createSubElement) => ({key, value: childValue, computed}) => createSubElement(
+const transformElement = (createSubElement: ElementValueProps['createSubElement']) => ({key, value: childValue, computed}: TreeAdapterChild) => createSubElement(
     key,
     childValue,
     Number.isInteger(Number(key)) ? undefined : key,
