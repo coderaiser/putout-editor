@@ -12,7 +12,7 @@ import {
 } from '@putout/editor-commands';
 import LearnTree from './LearnTree.tsx';
 
-const transformTextContentAlt = (row) => row.textContent;
+const transformTextContentAlt = (row: Element) => row.textContent;
 
 /**
  * Rows from `flattenLearn` over a real tree: a change there breaks this.

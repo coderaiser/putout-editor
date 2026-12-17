@@ -1,6 +1,6 @@
 import type {CommandResult} from '../state.types.ts';
 
-const calculateLength = ({name, usage}) => `/${name} ${usage}`.length;
+const calculateLength = ({name, usage}: HelpRow) => `/${name} ${usage}`.length;
 const formatToHelpRow = (list: HelpRow[]) => ({name, usage, description}: HelpRow) => `${`/${name} ${usage}`.padEnd(widthOf(list))}${description}`;
 
 /** The column the description starts in, so the list reads as two columns. */

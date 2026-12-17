@@ -5,10 +5,10 @@ import type {ReactNode} from 'react';
 import type {Store} from '@reduxjs/toolkit';
 import {makeStore} from '#test/store';
 import type {RootState} from '#store/types';
-import {initialState, INITIAL_SOURCE} from '#store';
+import {initialState, INITIAL_SOURCE, type Message} from '#store';
 import {useChat} from './useChat.ts';
 
-const extractText = ({text}) => text;
+const extractText = ({text}: Message) => text;
 type ChatStore = Store<RootState>;
 
 const wrap = (store: Store) => ({children}: {children: ReactNode;}) => (

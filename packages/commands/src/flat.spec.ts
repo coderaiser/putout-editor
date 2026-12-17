@@ -3,7 +3,7 @@ import {type ParserOptions, parse} from '@babel/parser';
 import {flattenAst} from './flat.ts';
 import type {FlatNode} from './state.types.ts';
 
-const ExtractType = ({type}) => type;
+const ExtractType = ({type}: FlatNode) => type;
 
 const isProgram = ({type}: FlatNode) => type === 'Program';
 const IsIdentifier = ({type}: FlatNode) => type === 'Identifier';

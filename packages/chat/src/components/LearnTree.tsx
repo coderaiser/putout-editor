@@ -8,7 +8,9 @@ import {layoutOf, type Layout} from './treeModel.ts';
 import LearnRow from './LearnRow.tsx';
 import AstSearch from './AstSearch.tsx';
 
-const transformNode = (layout, state, dimmed, matched) => (node) => (
+type LearnTreeState = ReturnType<typeof useTreeState<FlatLearnNode>>;
+
+const transformNode = (layout: Map<string, Layout>, state: LearnTreeState, dimmed: Set<string>, matched: Set<string>) => (node: FlatLearnNode) => (
     <LearnRow {...layout.get(node.id) as Layout} collapsed={state.collapsed.has(node.id)} dimmed={dimmed.has(node.id)} key={node.id} matched={matched.has(node.id)} node={node} onSelect={state.select} onToggle={state.toggle} selected={state.selected === node.id}/>
 );
 
