@@ -13,6 +13,7 @@ const transformElement = (createSubElement: ElementValueProps['createSubElement'
     Number.isInteger(Number(key)) ? undefined : key,
     computed,
 );
+
 const isKeyNotLength = ({key}: TreeAdapterChild) => key !== 'length';
 
 const isFn = (a: unknown): a is Function => typeof a === 'function';

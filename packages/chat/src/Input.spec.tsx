@@ -22,6 +22,7 @@ import Input, {
     wantsLineNumbers,
 } from './Input.tsx';
 
+const extractId = ({textContent}) => textContent || '';
 const isInputBox = ({classList}: Element) => classList.contains('input__box');
 const isInputSend = ({classList}: Element) => classList.contains('input__send');
 const sent: string[] = [];
@@ -105,7 +106,7 @@ const pressMeta = (keyName: string) => key(content(), {
     metaKey: true,
 });
 
-const options = () => [...document.querySelectorAll('.autocomplete__row')].map(({textContent}) => textContent || '');
+const options = () => [...document.querySelectorAll('.autocomplete__row')].map(extractId);
 
 /**
  * A `matchMedia` stub for a touchscreen. happy-dom answers `false` for

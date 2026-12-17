@@ -108,7 +108,7 @@ test('LearnTree: shows the root label in a row', (t) => {
 test('LearnTree: opens the root and draws its sections closed', (t) => {
     mount();
     
-    const result = rows().map((row) => row.textContent);
+    const result = rows().map(transformTextContentAlt);
     const expected = [
         '▾rootthe top',
         '├─ ▸brancha branch',

@@ -6,6 +6,8 @@ import {
     schema,
 } from './formats.ts';
 
+const matchIdCss = ({id}: {id: string;}) => id === 'css';
+
 const isJavascript = ({id}: {id: string;}) => id === 'javascript';
 
 const isAstString = ({ast}: {ast?: string;}) => Boolean(ast);
@@ -13,8 +15,6 @@ const isAstString = ({ast}: {ast?: string;}) => Boolean(ast);
 const isSourceBoolean = ({source}: {source?: string;}) => Boolean(source);
 
 const isMarkdownMatching = ({id}: {id: string;}) => id === 'markdown';
-
-const isIdMatchCss = ({id}: {id: string;}) => id === 'css';
 
 const extractId = ({id}: {id: string;}) => id;
 
@@ -122,7 +122,7 @@ test('local formats: covers every processor the client templates use', (t) => {
  * `ast` names its source package.
  */
 test('local formats: css says how to reach a declaration', (t) => {
-    const [css] = parse().filter(isIdMatchCss);
+    const [css] = parse().filter(matchIdCss);
     const result = css.ast;
     
     // No metacharacters here on purpose. `t.match` compiles a real RegExp, and a
@@ -135,7 +135,7 @@ test('local formats: css says how to reach a declaration', (t) => {
 });
 
 test('local formats: css names the rule pattern key a matcher uses', (t) => {
-    const [css] = parse().filter(isIdMatchCss);
+    const [css] = parse().filter(matchIdCss);
     const result = css.ast.includes('rule(');
     
     t.ok(result);
@@ -148,7 +148,7 @@ test('local formats: css names the rule pattern key a matcher uses', (t) => {
  * `[full-start]` and one that cannot.
  */
 test('local formats: css names the bracketed value nodes', (t) => {
-    const [css] = parse().filter(isIdMatchCss);
+    const [css] = parse().filter(matchIdCss);
     const result = css.ast.includes('brackets');
     
     t.ok(result);
@@ -156,7 +156,7 @@ test('local formats: css names the bracketed value nodes', (t) => {
 });
 
 test('local formats: css names declaration and how to read one', (t) => {
-    const [css] = parse().filter(({id}: {id: string;}) => id === 'css');
+    const [css] = parse().filter(matchIdCss);
     
     const result = css.ast.includes('arguments[0]');
     
@@ -173,7 +173,7 @@ test('local formats: markdown says how to reach a heading', (t) => {
 });
 
 test('local formats: css names the npm parser it came from', (t) => {
-    const [css] = parse().filter(isIdMatchCss);
+    const [css] = parse().filter(matchIdCss);
     const result = css.source;
     
     t.match(result, 'happy-style');
