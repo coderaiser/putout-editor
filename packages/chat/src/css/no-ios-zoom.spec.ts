@@ -55,7 +55,10 @@ const coarseFontSize = (css: string, selector: string): number => {
     return sizes.length ? Math.min(...sizes) : 0;
 };
 
-const SELECTORS: [string, string][] = [
+const SELECTORS: [
+    string,
+    string,
+][] = [
     ['chat.css', '.input__box .cm-editor'],
     ['chat.css', '.input__box .cm-content'],
     ['chat.css', '.input__box--empty[data-placeholder]::before'],
