@@ -1,4 +1,8 @@
-import {useRef, useEffect} from 'react';
+import {
+    useState,
+    useRef,
+    useEffect,
+} from 'react';
 import type {Text} from '@codemirror/state';
 import {
     setValue,
@@ -21,6 +25,7 @@ import {
     posFromIndex as adapterPosFromIndex,
     indexFromPos as adapterIndexFromPos,
 } from './position.ts';
+import MobileKeyBar from './MobileKeyBar.tsx';
 
 type UpdateListener =
     NonNullable<CreateEditorOptions['updateListener']> extends (update: infer U) => void
@@ -79,6 +84,7 @@ export default function Editor(props: EditorProps) {
     
     const containerRef = useRef<HTMLDivElement | null>(null);
     const editorRef = useRef<QwordEditorView | null>(null);
+    const [view, setView] = useState<QwordEditorView | null>(null);
     const valueRef = useRef(value);
     const errorRef = useRef(error);
     const markRef = useRef<MarkHandle | null>(null);
@@ -134,6 +140,7 @@ export default function Editor(props: EditorProps) {
         });
         
         editorRef.current = editor;
+        setView(editor);
         
         const themeObserver = new MutationObserver(() => {
             /* c8 ignore next */
@@ -270,6 +277,9 @@ export default function Editor(props: EditorProps) {
     
     /* c8 ignore end */
     return (
-        <div className="editor" ref={containerRef}/>
+        <>
+            <div className="editor" ref={containerRef}/>
+            {view && keyMap === 'vim' && !readOnly && <MobileKeyBar view={view}/>}
+        </>
     );
 }
