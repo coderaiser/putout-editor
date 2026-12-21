@@ -19,10 +19,10 @@ const KEYS = [
     ['tab', 'Tab', 'tab'],
     ['ctrl', 'ctrlKey', 'ctrl'],
     ['alt', 'altKey', 'alt'],
-    ['left', 'ArrowLeft', '◀'],
-    ['up', 'ArrowUp', '▲'],
-    ['down', 'ArrowDown', '▼'],
-    ['right', 'ArrowRight', '▶'],
+    ['left', 'ArrowLeft', '◀\uFE0E'],
+    ['up', 'ArrowUp', '▲\uFE0E'],
+    ['down', 'ArrowDown', '▼\uFE0E'],
+    ['right', 'ArrowRight', '▶\uFE0E'],
 ] as const;
 
 const NONE: Modifiers = {

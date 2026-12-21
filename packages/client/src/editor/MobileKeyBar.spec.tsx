@@ -348,3 +348,19 @@ test('MobileKeyBar: works without visualViewport', async (t) => {
     t.equal(result, '0px');
     t.end();
 });
+
+for (const [name, arrow] of [['left', '◀'], ['up', '▲'], ['down', '▼'], ['right', '▶']]) {
+    test(`MobileKeyBar: ${name}: is drawn as text, not as emoji`, async (t) => {
+        const {view, unmount} = mount();
+        await focus(view);
+        const result = screen.getByRole('button', {
+            name,
+        }).textContent;
+        const expected = `${arrow}\uFE0E`;
+        
+        unmount();
+        
+        t.equal(result, expected);
+        t.end();
+    });
+}
