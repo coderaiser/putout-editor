@@ -36,7 +36,13 @@ const keepFocus = (event: {
     preventDefault: () => void;
 }) => event.preventDefault();
 
-function Bar({view}: {view: EditorView;}) {
+type Props = {
+    view: EditorView;
+    vim: boolean;
+    onVim: () => void;
+};
+
+function Bar({view, vim, onVim}: Props) {
     const [focused, setFocused] = useState(false);
     const [armed, setArmed] = useState(NONE);
     const armedRef = useRef(NONE);
@@ -104,12 +110,20 @@ function Bar({view}: {view: EditorView;}) {
     
     const toButton = ([name, key, label]: typeof KEYS[number]) => {
         const modifier = isModifier(key);
-        const onClick = () => modifier
-            ? arm({
-                ...armedRef.current,
-                [key]: !armedRef.current[key],
-            })
-            : send(key);
+        
+        const onClick = () => {
+            if (modifier)
+                return arm({
+                    ...armedRef.current,
+                    [key]: !armedRef.current[key],
+                });
+            
+            // `esc` switches the keyboard to vim, as a layout switch does: the choice is saved with the key map
+            if (key === 'Escape' && !vim)
+                return onVim();
+            
+            send(key);
+        };
         
         return (
             <button key={name} type="button" tabIndex={-1} aria-label={name} aria-pressed={modifier ? armed[key] : undefined} onClick={onClick}>
@@ -133,13 +147,13 @@ function Bar({view}: {view: EditorView;}) {
 }
 
 // only a touch device has an on-screen keyboard. `ui/useMobile` is out of reach: `ui` depends on `editor`
-export default function MobileKeyBar({view}: {view: EditorView;}) {
+export default function MobileKeyBar(props: Props) {
     const [isTouch] = useState(() => globalThis.matchMedia('(pointer: coarse)').matches);
     
     if (!isTouch)
         return null;
     
     return (
-        <Bar view={view}/>
+        <Bar {...props}/>
     );
 }

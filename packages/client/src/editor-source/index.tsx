@@ -5,6 +5,7 @@ import {
     getParseResult,
     getParser,
     getKeyMap,
+    setKeyMap,
     getHighlightRange,
     setCode,
     setCursor,
@@ -29,6 +30,7 @@ export default function EditorSource() {
         <div data-name="editor-source" data-testid="editor-source">
             <Editor
                 keyMap={keyMap}
+                onKeyMapChange={(keyMap: string) => dispatch(setKeyMap(keyMap))}
                 value={value}
                 mode={mode}
                 error={error}

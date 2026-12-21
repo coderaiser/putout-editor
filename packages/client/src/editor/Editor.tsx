@@ -63,6 +63,7 @@ interface EditorProps {
     }) => void;
     onActivity?: (cursor: number) => void;
     onBlur?: () => void;
+    onKeyMapChange?: (keyMap: string) => void;
     posFromIndex?: (doc: Text, index: number) => SourcePosition | null;
 }
 
@@ -79,6 +80,7 @@ export default function Editor(props: EditorProps) {
         onContentChange = noop,
         onActivity = noop,
         onBlur = noop,
+        onKeyMapChange = noop,
         posFromIndex: posFromIndexProp,
     } = props;
     
@@ -279,7 +281,7 @@ export default function Editor(props: EditorProps) {
     return (
         <>
             <div className="editor" ref={containerRef}/>
-            {view && keyMap === 'vim' && !readOnly && <MobileKeyBar view={view}/>}
+            {view && !readOnly && <MobileKeyBar view={view} vim={keyMap === 'vim'} onVim={() => onKeyMapChange('vim')}/>}
         </>
     );
 }

@@ -6,6 +6,7 @@ import {
     transformBlur,
     getTransformCode,
     getKeyMap,
+    setKeyMap,
     getFormatError,
 } from '#store';
 
@@ -26,6 +27,7 @@ export default function EditorPlugin() {
                 }))}
                 onBlur={() => dispatch(transformBlur())}
                 keyMap={keyMap}
+                onKeyMapChange={(keyMap: string) => dispatch(setKeyMap(keyMap))}
             />
             {formatError && <pre
                 className="format-error"

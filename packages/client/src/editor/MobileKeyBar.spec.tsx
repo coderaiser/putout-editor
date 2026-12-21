@@ -31,6 +31,7 @@ const stub = (name: string, value: unknown) => {
 
 type Options = {
     keyMap?: string;
+    onKeyMapChange?: (keyMap: string) => void;
     readOnly?: boolean;
     touch?: boolean;
     value?: string;
@@ -39,6 +40,7 @@ type Options = {
 const mount = (overrides: Options = {}) => {
     const {
         keyMap = 'vim',
+        onKeyMapChange,
         readOnly = false,
         touch = true,
         value = 'abc\ndef',
@@ -54,7 +56,7 @@ const mount = (overrides: Options = {}) => {
     const restore = stub('matchMedia', (query: string) => query === '(pointer: coarse)' ? coarse : matchMedia.call(globalThis, query));
     
     const {container} = render(
-        <Editor keyMap={keyMap} readOnly={readOnly} value={value}/>,
+        <Editor keyMap={keyMap} readOnly={readOnly} value={value} onKeyMapChange={onKeyMapChange}/>,
     );
     
     const view = getView(container.querySelector<HTMLElement>('.editor')!)!;
@@ -111,9 +113,9 @@ const scenarios = [
     ['hidden on desktop', {
         touch: false,
     }, false],
-    ['hidden without vim', {
+    ['shown without vim', {
         keyMap: 'default',
-    }, false],
+    }, true],
     ['hidden in a read only editor', {
         readOnly: true,
     }, false],
@@ -178,6 +180,43 @@ test('MobileKeyBar: esc: leaves insert mode', async (t) => {
     unmount();
     
     t.equal(result, 'bc\ndef');
+    t.end();
+});
+
+test('MobileKeyBar: esc: enables vim', async (t) => {
+    const calls: string[] = [];
+    const push = calls.push.bind(calls);
+    
+    const {view, unmount} = mount({
+        keyMap: 'default',
+        onKeyMapChange: push,
+    });
+    
+    await focus(view);
+    await press('esc');
+    unmount();
+    
+    const expected = ['vim'];
+    
+    t.deepEqual(calls, expected);
+    t.end();
+});
+
+test('MobileKeyBar: esc: keeps vim', async (t) => {
+    const calls: string[] = [];
+    const push = calls.push.bind(calls);
+    
+    const {view, unmount} = mount({
+        onKeyMapChange: push,
+    });
+    
+    await focus(view);
+    await press('esc');
+    unmount();
+    
+    const expected: string[] = [];
+    
+    t.deepEqual(calls, expected);
     t.end();
 });
 
@@ -349,13 +388,19 @@ test('MobileKeyBar: works without visualViewport', async (t) => {
     t.end();
 });
 
-for (const [name, arrow] of [['left', '◀'], ['up', '▲'], ['down', '▼'], ['right', '▶']]) {
+for (const [name, arrow] of [
+    ['left', '◀'],
+    ['up', '▲'],
+    ['down', '▼'],
+    ['right', '▶'],
+]) {
     test(`MobileKeyBar: ${name}: is drawn as text, not as emoji`, async (t) => {
         const {view, unmount} = mount();
         await focus(view);
         const result = screen.getByRole('button', {
             name,
         }).textContent;
+        
         const expected = `${arrow}\uFE0E`;
         
         unmount();

@@ -1,10 +1,12 @@
 import {test} from 'supertape';
+import {Provider} from 'react-redux';
 import {
     render,
+    screen,
     cleanup,
     act,
+    fireEvent,
 } from '@testing-library/react';
-import {Provider} from 'react-redux';
 import {getView} from '#editor';
 import {makeStore, type StoreOverrides} from '#test/store';
 import EditorSource from './index.tsx';
@@ -107,5 +109,40 @@ test('EditorSource: dispatches editorBlur when editor blurs', (t) => {
     const result = store.getState().cursor;
     
     t.notOk(result);
+    t.end();
+});
+
+test('EditorSource: esc on the mobile key bar enables vim', async (t) => {
+    const {matchMedia} = globalThis;
+    
+    globalThis.matchMedia = (query: string) => query === '(pointer: coarse)'
+        ? ({
+            matches: true,
+        } as MediaQueryList)
+        : matchMedia.call(globalThis, query);
+    
+    const store = renderWithStore({
+        workbench: {
+            keyMap: 'default',
+        },
+    });
+    
+    const view = getView(document.body)!;
+    
+    await act(() => {
+        fireEvent.focusIn(view.contentDOM);
+    });
+    await act(() => {
+        fireEvent.click(screen.getByRole('button', {
+            name: 'esc',
+        }));
+    });
+    
+    cleanup();
+    globalThis.matchMedia = matchMedia;
+    
+    const result = store.getState().workbench.keyMap;
+    
+    t.equal(result, 'vim');
     t.end();
 });

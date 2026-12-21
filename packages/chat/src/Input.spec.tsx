@@ -22,7 +22,7 @@ import Input, {
     wantsLineNumbers,
 } from './Input.tsx';
 
-const extractId = ({textContent}) => textContent || '';
+const extractId = ({textContent}: Element) => textContent || '';
 const isInputBox = ({classList}: Element) => classList.contains('input__box');
 const isInputSend = ({classList}: Element) => classList.contains('input__send');
 const sent: string[] = [];
