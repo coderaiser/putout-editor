@@ -134,6 +134,10 @@
     
     .ast-code {
         display: none;
+    }    
+    /* 16px: iOS Safari zooms the page on a focused field under 16px. */
+    .ast-search__input {
+        font-size: 16px;
     }
 }
 

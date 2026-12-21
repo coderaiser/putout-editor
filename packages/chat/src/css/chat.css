@@ -619,6 +619,22 @@ body {
     color: var(--color-text-dim);
 }
 
+/*
+ * Touch: iOS Safari zooms the page when a text field under 16px gets the
+ * focus, and does not zoom back. 16px on a coarse pointer stops it; the
+ * desktop keeps 15px. The placeholder and the box share the size, so the
+ * placeholder still sits on the first line of typed code.
+ * `no-ios-zoom.spec.ts` checks the list.
+ */
+@media (pointer: coarse) {
+    .input__box,
+    .input__box .cm-editor,
+    .input__box .cm-content,
+    .input__box--empty[data-placeholder]::before {
+        font-size: 16px;
+    }
+}
+
 .input__box:focus-within {
     outline: none;
     border-color: var(--color-accent);

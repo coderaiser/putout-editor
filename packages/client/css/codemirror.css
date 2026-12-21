@@ -99,3 +99,16 @@
 .cm-editor .errorMarker {
     background-color: var(--color-error-bg);
 }
+
+/*
+ * Touch: iOS Safari zooms the page when an editor under 16px gets the focus.
+ * The `#EditorASTJson` rule above has an id, so it needs its own line here.
+ * `no-ios-zoom.spec.ts` checks the list.
+ */
+@media (pointer: coarse) {
+    .cm-editor,
+    .cm-content,
+    #EditorASTJson .cm-editor {
+        font-size: 16px;
+    }
+}
