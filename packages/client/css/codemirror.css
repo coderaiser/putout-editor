@@ -35,8 +35,12 @@
 
 .cm-editor {
     height: 100%;
-    font-family: 'Bitstream Vera Sans Mono', 'Courier', monospace;
+    font-family: var(--font-mono);
     font-size: 14px;
+}
+
+.cm-editor .cm-scroller {
+    font-family: var(--font-mono);
 }
 
 .cm-scroller {

@@ -1,7 +1,7 @@
 #Toolbar {
     flex-shrink: 0;
     flex-grow: 0;
-    font-family: monospace;
+    font-family: var(--font-mono);
     height: auto;
     min-height: var(--toolbar-height);
     line-height: var(--toolbar-height);

@@ -36,6 +36,7 @@
     --z-toolbar:             400;
     --z-top:                 1000;
     --toolbar-height:        32px;
+    --font-mono:             droid-sans-mono, monospace;
     --hl-comment:            #586e75;
     --hl-base:               #93a1a1;
     --hl-green:              #859900;
