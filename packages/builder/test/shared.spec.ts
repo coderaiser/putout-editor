@@ -123,3 +123,12 @@ test('builder: shared: createFallback: resolves packages, cuts the rest', (t) =>
     t.deepEqual(result, expected);
     t.end();
 });
+
+test('builder: shared: createFallback: path/posix', (t) => {
+    const resolve = (name: string) => `/resolved/${name}`;
+    const result = createFallback(resolve)['path/posix'];
+    const expected = '/resolved/path-browserify';
+    
+    t.equal(result, expected);
+    t.end();
+});

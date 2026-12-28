@@ -73,6 +73,7 @@ export const createFallback = (resolve) => ({
     'buffer': resolve('buffer/'),
     'events': resolve('events/'),
     'path': resolve('path-browserify'),
+    'path/posix': resolve('path-browserify'),
     'tty': resolve('tty-browserify'),
     'process/browser': resolve('process/browser'),
     'process': resolve('process/browser'),
