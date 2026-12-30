@@ -211,3 +211,45 @@ test('EditorResult: result has no trailing empty line', async (t) => {
     t.equal(result, 'const x = 1;');
     t.end();
 });
+
+test('EditorResult: codeframe shows source code when source fails to parse', async (t) => {
+    const syntaxError = Object.assign(new SyntaxError('Unexpected token'), {
+        loc: {
+            line: 1,
+            column: 0,
+        },
+        sourceCode: 'f(a b);',
+    });
+    
+    const transformer: EditorTransformer = {
+        _promise: null,
+        loadTransformer: (resolve: (value: unknown) => void) => resolve({}),
+        transform: () => {
+            throw syntaxError;
+        },
+    };
+    
+    let container: HTMLElement | undefined;
+    
+    await act(async () => {
+        ({container} = render(
+            <EditorResult
+                transformer={transformer}
+                transformCode="const report = 1;"
+                code="f(a b);"
+                mode="javascript"
+                parser="babel"
+                isLoading={false}
+            />,
+        ));
+        await new Promise((resolve: (value: undefined) => void) => setTimeout(resolve, 50));
+    });
+    
+    const view = getView(container!)!;
+    const result = view.state.doc.toString();
+    
+    cleanup();
+    
+    t.match(result, 'f(a b);');
+    t.end();
+});

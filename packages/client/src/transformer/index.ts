@@ -1,3 +1,4 @@
+import {tryCatch} from 'try-catch';
 import pkg from 'putout/package.json' with {
     type: 'json',
 };
@@ -17,6 +18,7 @@ interface Transformer {
     putout: (source: string, options: Record<string, unknown>) => {
         code: string;
     };
+    parse: (source: string, options: Record<string, unknown>) => unknown;
     acorn: unknown;
     babel: unknown;
     espree: unknown;
@@ -48,6 +50,7 @@ export default {
                 esprimaMod,
             ]) => callback({
                 putout: putoutMod.putout,
+                parse: putoutMod.parse,
                 acorn: acornMod,
                 babel: babelMod,
                 espree: espreeMod,
@@ -55,7 +58,7 @@ export default {
             }));
     },
     
-    transform({putout, acorn, babel, espree, esprima}: Transformer, transformCode: string, source: string, parserName: string) {
+    transform({putout, parse, acorn, babel, espree, esprima}: Transformer, transformCode: string, source: string, parserName: string) {
         const parser = chooseParser(parserName, {
             acorn,
             babel,
@@ -65,17 +68,32 @@ export default {
         
         const plugin = initPlugin(transformCode);
         
-        const {code} = putout(source, {
+        const parseOptions = {
             parser,
             isJSX: true,
             isTS: true,
+        };
+        
+        const [error, result] = tryCatch(putout, source, {
+            ...parseOptions,
             fixCount: 1,
             plugins: [
                 ['transform', plugin],
             ],
         });
         
-        return code;
+        if (!error)
+            return result.code;
+        
+        // location of a source parse error points into the source, not into the transform
+        const [sourceError] = tryCatch(parse, source, parseOptions);
+        
+        if (sourceError)
+            throw Object.assign(error, {
+                sourceCode: source,
+            });
+        
+        throw error;
     },
 };
 

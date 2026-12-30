@@ -13,12 +13,16 @@ export type EditorTransformer = {
     transform: (realTransformer: unknown, transformCode: string, code: string, parser: string) => string;
 };
 
-function formatError(error: Error, transformCode: string): string {
+type TransformError = Error & {
+    sourceCode?: string;
+};
+
+function formatError(error: TransformError, transformCode: string): string {
     if (!PARSE_ERRORS.has(error.constructor.name))
         return error.toString();
     
     return codeframe({
-        source: transformCode,
+        source: error.sourceCode || transformCode,
         error,
     });
 }

@@ -1,4 +1,5 @@
 import {test} from 'supertape';
+import {tryCatch} from 'try-catch';
 import putoutTransformer from './index.ts';
 
 const transformCode = 'export const report = () => "x";';
@@ -34,6 +35,7 @@ const parseWith = (parserName: string) => {
     
     putoutTransformer.transform({
         putout,
+        parse: () => null,
         acorn: 'acorn-module',
         babel: babelModule,
         espree: 'espree-module',
@@ -76,5 +78,30 @@ test('transformer: the babel fallback delegates to the babel module', (t) => {
     const expected = 'babel parsed const a = 1;';
     
     t.equal(result, expected);
+    t.end();
+});
+
+const loadTransformer = () => new Promise<Parameters<typeof putoutTransformer.transform>[0]>((resolve) => {
+    putoutTransformer.loadTransformer(resolve);
+});
+
+test('transformer: marks parse error of source with source code', async (t) => {
+    const transformer = await loadTransformer();
+    const source = 'f(a b);';
+    
+    const [error] = tryCatch(putoutTransformer.transform, transformer, transformCode, source, 'babel');
+    const result = (error as Error & {sourceCode?: string}).sourceCode;
+    
+    t.equal(result, source);
+    t.end();
+});
+
+test('transformer: does not mark error of transform code with source code', async (t) => {
+    const transformer = await loadTransformer();
+    
+    const [error] = tryCatch(putoutTransformer.transform, transformer, 'export const report = (', 'f(a, b);', 'babel');
+    const result = (error as Error & {sourceCode?: string}).sourceCode;
+    
+    t.notOk(result);
     t.end();
 });
